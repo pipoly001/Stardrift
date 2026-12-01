@@ -1,0 +1,782 @@
+
+/* ==========================================
+   1. GLOBAL PAGE STYLING
+========================================== */
+
+.details-page {
+    --space-dark: #080c17;
+    --space-card: #111827;
+    --space-light: #1a2336;
+    --space-border: #29344b;
+    --space-accent: #a5b4fc;
+    --space-purple: #818cf8;
+    --space-text: #f1f5f9;
+    --space-muted: #94a3b8;
+
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: radial-gradient(
+        ellipse at top,
+        #1c2645,
+        #080c17 60%
+    );
+    color: var(--space-text);
+    line-height: 1.7;
+}
+
+.details-page *,
+.details-page *::before,
+.details-page *::after {
+    box-sizing: border-box;
+}
+
+.details-page [hidden] {
+    display: none !important;
+}
+
+
+/* ==========================================
+   2. HEADER AND NAVIGATION
+========================================== */
+
+.details-page header {
+    background: var(--space-dark);
+    border-bottom: 1px solid var(--space-border);
+}
+
+.details-page .navbar {
+    max-width: 1300px;
+    margin: auto;
+    padding: 1px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.details-page .logo-img img {
+    display: block;
+    width: 250px;
+    max-width: 100%;
+    height: auto;
+    margin: 0;
+}
+
+.details-page .logo {
+    color: var(--space-text);
+    text-decoration: none;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.details-page .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 18px;
+}
+
+.details-page .nav-links a {
+    color: var(--space-muted);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.details-page .nav-links a:hover {
+    color: var(--space-accent);
+}
+
+
+/* ==========================================
+   3. MAIN PAGE LAYOUT
+========================================== */
+
+.details-page .journal-details {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 45px 25px 70px;
+    flex: 1;
+}
+
+.details-page .page-heading {
+    margin-bottom: 30px;
+}
+
+.details-page .page-heading h1 {
+    font-size: clamp(28px, 5vw, 42px);
+    margin: 15px 0 5px;
+    letter-spacing: -1px;
+}
+
+.details-page .page-heading p {
+    color: var(--space-muted);
+    margin: 0;
+}
+
+.details-page .back-link {
+    color: var(--space-accent);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.details-page .back-link:hover {
+    text-decoration: underline;
+}
+
+.details-page .details-layout {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 25px;
+    align-items: start;
+}
+
+.details-page .details-content {
+    min-width: 0;
+}
+
+
+/* ==========================================
+   4. JOURNAL SIDEBAR
+========================================== */
+
+.details-page .journal-sidebar {
+    background: var(--space-card);
+    border: 1px solid var(--space-border);
+    border-radius: 16px;
+    padding: 22px;
+    position: sticky;
+    top: 25px;
+}
+
+.details-page .sidebar-heading {
+    margin-bottom: 20px;
+}
+
+.details-page .sidebar-heading h2 {
+    margin: 0 0 5px;
+    font-size: 20px;
+    color: var(--space-text);
+}
+
+.details-page #entry-count {
+    margin: 0;
+    color: var(--space-muted);
+    font-size: 13px;
+}
+
+.details-page #entry-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 650px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #475569 transparent;
+}
+
+.details-page .sidebar-entry {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px;
+    background: var(--space-light);
+    border: 1px solid var(--space-border);
+    border-radius: 10px;
+    color: var(--space-text);
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.details-page .sidebar-entry:hover {
+    background: #26334c;
+    border-color: var(--space-accent);
+}
+
+.details-page .sidebar-entry.active {
+    background: rgba(99, 102, 241, 0.15);
+    border-color: var(--space-purple);
+}
+
+.details-page .sidebar-entry img {
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 8px;
+    background: var(--space-dark);
+}
+
+.details-page .sidebar-entry-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.details-page .sidebar-entry-info h3 {
+    margin: 0 0 5px;
+    color: var(--space-text);
+    font-size: 14px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.details-page .sidebar-entry-info p {
+    margin: 0 0 5px;
+    color: var(--space-muted);
+    font-size: 12px;
+}
+
+.details-page .sidebar-rating {
+    color: #fcd34d;
+    font-size: 12px;
+}
+
+.details-page .sidebar-favorite {
+    display: inline-block;
+    margin-left: 8px;
+    color: #f9a8d4;
+    font-size: 13px;
+}
+
+
+/* ==========================================
+   5. JOURNAL ENTRY AND NASA PHOTOGRAPH
+========================================== */
+
+.details-page #journal-entry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 25px;
+    align-items: start;
+}
+
+.details-page .entry-image {
+    background: var(--space-card);
+    border: 1px solid var(--space-border);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.details-page #entry-image {
+    display: block;
+    width: 100%;
+    max-height: 500px;
+    object-fit: contain;
+}
+
+.details-page .entry-information,
+.details-page .personal-information {
+    min-width: 0;
+    background: var(--space-card);
+    border: 1px solid var(--space-border);
+    border-radius: 16px;
+    padding: 28px;
+}
+
+.details-page .entry-heading {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.details-page #entry-title {
+    font-size: 28px;
+    margin: 0;
+    line-height: 1.4;
+}
+
+.details-page #entry-date {
+    color: var(--space-muted);
+    margin-left: 6px;
+}
+
+.details-page #entry-favorite {
+    color: #f9a8d4;
+    background: rgba(249, 168, 212, 0.08);
+    border: 1px solid rgba(249, 168, 212, 0.25);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 13px;
+}
+
+.details-page .entry-information h3 {
+    color: var(--space-accent);
+    font-size: 17px;
+    margin: 25px 0 8px;
+}
+
+.details-page .entry-information p {
+    color: #cbd5e1;
+}
+
+.details-page #nasa-description {
+    line-height: 1.8;
+}
+
+.details-page #entry-title,
+.details-page #nasa-title,
+.details-page #nasa-description {
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   6. PERSONAL JOURNAL INFORMATION
+========================================== */
+
+.details-page .personal-information {
+    grid-column: 1 / -1;
+}
+
+.details-page .personal-information h2 {
+    margin: 0 0 20px;
+    font-size: 25px;
+}
+
+.details-page .personal-information h3 {
+    color: var(--space-accent);
+    font-size: 16px;
+    margin: 0 0 10px;
+}
+
+.details-page .journal-notes,
+.details-page .journal-observations,
+.details-page .journal-rating {
+    background: var(--space-light);
+    border: 1px solid var(--space-border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+.details-page .journal-rating {
+    margin-bottom: 0;
+}
+
+.details-page .personal-information p {
+    margin: 0;
+    color: #cbd5e1;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.details-page #entry-rating {
+    color: #fcd34d;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+
+/* ==========================================
+   7. BUTTONS AND ENTRY ACTIONS
+========================================== */
+
+.details-page .entry-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 15px;
+}
+
+.details-page .edit-button,
+.details-page .delete-button,
+.details-page .new-entry-button {
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.details-page .new-entry-button {
+    display: inline-block;
+    background: #6366f1;
+    color: #ffffff;
+    border: 1px solid #6366f1;
+    text-decoration: none;
+    text-align: center;
+}
+
+.details-page .new-entry-button:hover {
+    background: #4f46e5;
+    border-color: #4f46e5;
+    transform: translateY(-2px);
+}
+
+.details-page .journal-sidebar .new-entry-button {
+    display: block;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.details-page .edit-button {
+    background: var(--space-purple);
+    color: var(--space-dark);
+    border: 1px solid var(--space-purple);
+}
+
+.details-page .edit-button:hover {
+    background: var(--space-accent);
+    transform: translateY(-2px);
+}
+
+.details-page .delete-button {
+    background: transparent;
+    color: #f87171;
+    border: 1px solid #f87171;
+}
+
+.details-page .delete-button:hover {
+    background: rgba(248, 113, 113, 0.12);
+    transform: translateY(-2px);
+}
+
+.details-page button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.details-page button:focus-visible,
+.details-page a:focus-visible {
+    outline: 2px solid var(--space-accent);
+    outline-offset: 4px;
+}
+
+
+/* ==========================================
+   8. LOADING, ERROR AND SUCCESS MESSAGES
+========================================== */
+
+.details-page #loading-message,
+.details-page #error-message,
+.details-page #success-message {
+    padding: 15px 20px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.details-page #loading-message {
+    background: var(--space-card);
+    border: 1px solid var(--space-border);
+    color: var(--space-muted);
+    text-align: center;
+}
+
+.details-page #error-message {
+    background: rgba(248, 113, 113, 0.08);
+    color: #f87171;
+    border: 1px solid #f87171;
+}
+
+.details-page #success-message {
+    background: rgba(34, 197, 94, 0.1);
+    border: 1px solid #22c55e;
+    color: #86efac;
+}
+
+
+/* ==========================================
+   9. EMPTY JOURNAL STATE
+========================================== */
+
+.details-page #empty-journal {
+    background: var(--space-card);
+    border: 1px solid var(--space-border);
+    border-radius: 16px;
+    padding: 70px 30px;
+    text-align: center;
+}
+
+.details-page .empty-journal-icon {
+    color: var(--space-accent);
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.details-page #empty-journal h2 {
+    margin: 0 0 15px;
+    font-size: 28px;
+    color: var(--space-text);
+}
+
+.details-page #empty-journal p {
+    color: var(--space-muted);
+    margin-bottom: 30px;
+}
+
+
+/* ==========================================
+   10. DELETE CONFIRMATION MODAL
+========================================== */
+
+.details-page .delete-modal {
+    width: 90%;
+    max-width: 460px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 32px;
+    background: var(--space-card);
+    color: var(--space-text);
+    border: 1px solid var(--space-border);
+    border-radius: 18px;
+    box-shadow: 0 20px 80px rgba(0, 0, 0, 0.5);
+    font-family: inherit;
+}
+
+.details-page .delete-modal::backdrop {
+    background: rgba(8, 12, 23, 0.8);
+    backdrop-filter: blur(5px);
+}
+
+.details-page .delete-modal-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 55px;
+    height: 55px;
+    margin-bottom: 20px;
+    background: rgba(248, 113, 113, 0.12);
+    color: #f87171;
+    border: 1px solid rgba(248, 113, 113, 0.25);
+    border-radius: 14px;
+    font-size: 26px;
+}
+
+.details-page .delete-modal h2 {
+    margin: 0 0 15px;
+    font-size: 24px;
+    color: #ffffff;
+}
+
+.details-page .delete-modal p {
+    margin: 0 0 20px;
+    color: var(--space-muted);
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.details-page .delete-warning {
+    padding: 12px 15px;
+    margin-bottom: 25px;
+    background: rgba(248, 113, 113, 0.08);
+    border: 1px solid rgba(248, 113, 113, 0.2);
+    border-radius: 8px;
+    color: #fca5a5;
+    font-size: 13px;
+}
+
+.details-page .delete-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.details-page .delete-modal-actions button {
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.details-page #cancel-delete {
+    background: transparent;
+    color: #cbd5e1;
+    border: 1px solid #475569;
+}
+
+.details-page #cancel-delete:hover {
+    background: #1e293b;
+    color: #ffffff;
+}
+
+.details-page #confirm-delete {
+    background: #dc2626;
+    color: #ffffff;
+    border: 1px solid #dc2626;
+}
+
+.details-page #confirm-delete:hover {
+    background: #b91c1c;
+    border-color: #b91c1c;
+}
+
+.details-page .delete-modal[open] {
+    animation: details-modal-appear 0.2s ease;
+}
+
+@keyframes details-modal-appear {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* ==========================================
+   11. FOOTER
+========================================== */
+
+.details-page footer {
+    background: var(--space-dark);
+    border-top: 1px solid var(--space-border);
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.details-page footer p {
+    color: var(--space-muted);
+    font-size: 13px;
+    margin: 5px 0;
+}
+
+.details-page footer p:first-child {
+    color: #ffffff;
+    letter-spacing: 4px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+
+/* ==========================================
+   12. RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 1100px) {
+
+    .details-page .details-layout {
+        grid-template-columns: 260px minmax(0, 1fr);
+    }
+
+    .details-page #journal-entry {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 800px) {
+
+    .details-page .details-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .details-page .journal-sidebar {
+        position: static;
+    }
+
+    .details-page #entry-list {
+        max-height: 350px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .details-page .navbar {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px 20px;
+    }
+
+    .details-page .nav-links {
+        gap: 20px;
+        font-size: 16px;
+    }
+
+    .details-page .logo-img img {
+        width: 200px;
+    }
+
+    .details-page .journal-details {
+        padding: 30px 15px 50px;
+    }
+
+    .details-page .entry-information,
+    .details-page .personal-information {
+        padding: 20px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .details-page .journal-sidebar {
+        padding: 18px;
+    }
+
+    .details-page .entry-actions {
+        flex-direction: column;
+    }
+
+    .details-page .entry-actions button,
+    .details-page .entry-actions .new-entry-button {
+        width: 100%;
+    }
+
+    .details-page #empty-journal {
+        padding: 40px 20px;
+    }
+
+    .details-page #entry-title {
+        font-size: 24px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .details-page .delete-modal {
+        padding: 24px;
+    }
+
+    .details-page .delete-modal-actions {
+        flex-direction: column;
+    }
+
+    .details-page .delete-modal-actions button {
+        width: 100%;
+    }
+
+}
+
+
+/* ==========================================
+   13. ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .details-page *,
+    .details-page *::before,
+    .details-page *::after {
+        transition: none !important;
+        animation: none !important;
+        scroll-behavior: auto !important;
+    }
+
+}
