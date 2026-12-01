@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Add/Edit Journal Entry | Stardrift</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="js/edit.js" defer></script>
+</head>
+
+<body class="edit-page">
+
+    <!-- =====================================
+         NAVIGATION
+    ====================================== -->
+
+    <header class="edit-header">
+        <nav class="edit-navbar">
+
+            <a href="index.html" class="edit-logo">
+                STARDRIFT
+            </a>
+
+            <div class="edit-nav-links">
+                <a href="index.html">Home</a>
+                <a href="explore.html">Explore</a>
+                <a href="journal.html">My Journal</a>
+            </div>
+
+        </nav>
+    </header>
+
+    <!-- =====================================
+         MAIN CONTENT
+    ====================================== -->
+
+    <main class="edit-container">
+
+        <a href="journal.html" class="edit-back-link">
+            &larr; Back to My Journal
+        </a>
+
+        <section class="edit-page-heading">
+
+            <h1 id="page-title">Edit Journal Entry</h1>
+
+            <p>
+                Personalize your discoveries of the universe.
+            </p>
+
+        </section>
+
+        <!-- Loading and Feedback Messages -->
+
+        <p id="loading-message" hidden>
+            Loading journal entry...
+        </p>
+
+        <div id="error-message"
+             class="edit-error"
+             role="alert"
+             hidden>
+        </div>
+
+        <div id="success-message"
+             class="edit-success"
+             role="status"
+             hidden>
+        </div>
+
+        <!-- =====================================
+             EDIT PAGE LAYOUT
+        ====================================== -->
+
+        <section class="edit-layout" id="edit-content">
+
+            <!-- NASA Photograph Preview -->
+
+            <article class="edit-preview">
+
+                <img
+                    id="preview-image"
+                    src="https://cdn.esawebb.org/archives/images/screen/weic2205a.jpg"
+                    alt="The Cosmic Cliffs"
+                >
+
+                <div class="edit-preview-info">
+
+                    <h2 id="preview-title">
+                        The Cosmic Cliffs
+                    </h2>
+
+                    <p id="preview-date">
+                        2022-07-12
+                    </p>
+
+                    <h3>About the Photograph</h3>
+
+                    <p id="preview-description">
+                        A region of star formation captured
+                        by the James Webb Space Telescope.
+                    </p>
+
+                </div>
+
+            </article>
+
+            <!-- =====================================
+                 JOURNAL ENTRY FORM
+            ====================================== -->
+
+            <form id="journal-form" class="edit-form">
+
+                <h2>Your Journal Entry</h2>
+
+                <!-- Journal Title -->
+
+                <div class="edit-form-group">
+
+                    <label for="entry-title">
+                        Journal Title
+                    </label>
+
+                    <input
+                        type="text"
+                        id="entry-title"
+                        name="title"
+                        placeholder="Give your discovery a title"
+                        maxlength="150"
+                        required
+                    >
+
+                </div>
+
+                <!-- Personal Notes -->
+
+                <div class="edit-form-group">
+
+                    <label for="entry-notes">
+                        Personal Notes
+                    </label>
+
+                    <textarea
+                        id="entry-notes"
+                        name="notes"
+                        rows="5"
+                        placeholder="What do you love about this photograph?"
+                    ></textarea>
+
+                </div>
+
+                <!-- Observations -->
+
+                <div class="edit-form-group">
+
+                    <label for="entry-observations">
+                        Observations
+                    </label>
+
+                    <textarea
+                        id="entry-observations"
+                        name="observations"
+                        rows="4"
+                        placeholder="What interesting details did you notice?"
+                    ></textarea>
+
+                </div>
+
+                <!-- Rating -->
+
+                <div class="edit-form-group">
+
+                    <label for="entry-rating">
+                        Rating
+                    </label>
+
+                    <select id="entry-rating" name="rating">
+
+                        <option value="">Not rated</option>
+                        <option value="1">★ — 1/5</option>
+                        <option value="2">★★ — 2/5</option>
+                        <option value="3">★★★ — 3/5</option>
+                        <option value="4">★★★★ — 4/5</option>
+                        <option value="5">★★★★★ — 5/5</option>
+
+                    </select>
+
+                </div>
+
+                <!-- Favorite Status -->
+
+                <div class="edit-favorite-group">
+
+                    <input
+                        type="checkbox"
+                        id="entry-favorite"
+                        name="is_favorite"
+                    >
+
+                    <label for="entry-favorite">
+                        Mark as favorite
+                    </label>
+
+                </div>
+
+                <!-- Form Buttons -->
+
+                <div class="edit-form-actions">
+
+                    <button
+                        type="submit"
+                        id="save-button"
+                        class="edit-save-button"
+                    >
+                        Save Changes
+                    </button>
+
+                    <a
+                        href="journal.html"
+                        id="cancel-button"
+                        class="edit-cancel-button"
+                    >
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer class="edit-footer">
+
+        <h3>STARDRIFT</h3>
+
+        <p>Explore. Discover. Remember.</p>
+
+    </footer>
+
+</body>
+</html>
