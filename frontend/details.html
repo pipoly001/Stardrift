@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Stardrift | Journal Details</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/details.js" defer></script>
+</head>
+
+<body class="details-page">
+
+    <!-- ======================================
+         NAVIGATION
+    ======================================= -->
+
+    <header>
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">Stardrift</a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="explore.html">Explore</a></li>
+                <li><a href="journal.html">My Journal</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+    <!-- ======================================
+         MAIN CONTENT
+    ======================================= -->
+
+    <main class="journal-details">
+
+        <!-- Page Introduction -->
+
+        <section class="page-heading">
+
+            <a href="journal.html" class="back-link">
+                &larr; Back to My Journal
+            </a>
+
+            <h1>Journal Entry Details</h1>
+
+            <p>Revisit your personal discoveries of the universe.</p>
+
+        </section>
+
+        <!-- Status Messages -->
+
+        <p id="loading-message">Loading journal entry...</p>
+
+        <p id="error-message" role="alert" hidden></p>
+
+        <!-- ======================================
+             JOURNAL RECORD
+        ======================================= -->
+
+        <article id="journal-entry" hidden>
+
+            <!-- Astronomy Photograph -->
+
+            <section class="entry-image">
+
+                <img id="entry-image"
+                     alt="NASA astronomy photograph">
+
+            </section>
+
+            <!-- Entry Information -->
+
+            <section class="entry-information">
+
+                <div class="entry-heading">
+
+                    <h2 id="entry-title"></h2>
+
+                    <span id="entry-favorite"></span>
+
+                </div>
+
+                <p>
+                    <strong>Photograph Date:</strong>
+                    <span id="entry-date"></span>
+                </p>
+
+                <h3>Original NASA Title</h3>
+
+                <p id="nasa-title"></p>
+
+                <h3>About the Photograph</h3>
+
+                <p id="nasa-description"></p>
+
+            </section>
+
+            <!-- Personal Journal Information -->
+
+            <section class="personal-information">
+
+                <h2>My Journal</h2>
+
+                <div class="journal-notes">
+
+                    <h3>Personal Notes</h3>
+
+                    <p id="entry-notes"></p>
+
+                </div>
+
+                <div class="journal-observations">
+
+                    <h3>Observations</h3>
+
+                    <p id="entry-observations"></p>
+
+                </div>
+
+                <div class="journal-rating">
+
+                    <h3>My Rating</h3>
+
+                    <p id="entry-rating"></p>
+
+                </div>
+
+            </section>
+
+            <!-- ======================================
+                 RECORD ACTIONS
+            ======================================= -->
+
+            <section class="entry-actions">
+
+                <button id="edit-button"
+                        class="edit-button"
+                        type="button">
+                    Edit Entry
+                </button>
+
+                <button id="delete-button"
+                        class="delete-button"
+                        type="button">
+                    Delete Entry
+                </button>
+
+            </section>
+
+        </article>
+
+    </main>
+
+    <!-- ======================================
+         FOOTER
+    ======================================= -->
+
+    <footer>
+
+        <p>Stardrift</p>
+
+        <p>Explore. Discover. Remember.</p>
+
+    </footer>
+
+</body>
+
+</html>
