@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Stardrift | Journal Details</title>
+
+    <link rel="stylesheet" href="css/details.css">
+    <script src="js/details.js" defer></script>
+</head>
+
+<body class="details-page">
+
+    <!-- ======================================
+         NAVIGATION
+    ======================================= -->
+
+    <header>
+        <nav class="navbar">
+
+            <a class="logo-img" href="index.html"><img src="css/StardriftLogo.png" alt="Stardrift Logo"></a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="explore.html">Explore</a></li>
+                <li><a href="journal.html">Journal</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+    <!-- ======================================
+         MAIN CONTENT
+    ======================================= -->
+
+    <main class="journal-details">
+
+        <section class="page-heading">
+
+            <a href="journal.html" class="back-link">
+                &larr; Back to My Journal
+            </a>
+
+            <h1>Journal Entry Details</h1>
+
+            <p>Revisit your personal discoveries of the universe.</p>
+
+        </section>
+
+        <!-- Status Messages -->
+
+        <p id="loading-message">Loading journal entries...</p>
+
+        <p id="error-message" role="alert" hidden></p>
+
+        <p id="success-message" role="status" hidden></p>
+
+        <!-- ======================================
+             JOURNAL LAYOUT
+        ======================================= -->
+
+        <div class="details-layout">
+
+            <!-- All Journal Entries Sidebar -->
+
+            <aside class="journal-sidebar">
+
+                <div class="sidebar-heading">
+
+                    <h2>All Journal Entries</h2>
+
+                    <p id="entry-count">0 saved entries</p>
+
+                </div>
+
+                <a href="edit.html" class="new-entry-button">
+                    + New Entry
+                </a>
+
+                <div id="entry-list"></div>
+
+            </aside>
+
+            <!-- Selected Journal Entry -->
+
+            <div class="details-content">
+
+                <article id="journal-entry" hidden>
+
+                    <!-- Astronomy Photograph -->
+
+                    <section class="entry-image">
+
+                        <img id="entry-image"
+                             alt="NASA astronomy photograph">
+
+                    </section>
+
+                    <!-- Entry Information -->
+
+                    <section class="entry-information">
+
+                        <div class="entry-heading">
+
+                            <h2 id="entry-title"></h2>
+
+                            <span id="entry-favorite"></span>
+
+                        </div>
+
+                        <p>
+                            <strong>Photograph Date:</strong>
+                            <span id="entry-date"></span>
+                        </p>
+
+                        <h3>Original NASA Title</h3>
+
+                        <p id="nasa-title"></p>
+
+                        <h3>About the Photograph</h3>
+
+                        <p id="nasa-description"></p>
+
+                    </section>
+
+                    <!-- Personal Journal Information -->
+
+                    <section class="personal-information">
+
+                        <h2>My Journal</h2>
+
+                        <div class="journal-notes">
+
+                            <h3>Personal Notes</h3>
+
+                            <p id="entry-notes"></p>
+
+                        </div>
+
+                        <div class="journal-observations">
+
+                            <h3>Observations</h3>
+
+                            <p id="entry-observations"></p>
+
+                        </div>
+
+                        <div class="journal-rating">
+
+                            <h3>My Rating</h3>
+
+                            <p id="entry-rating"></p>
+
+                        </div>
+
+                    </section>
+
+                    <!-- Record Actions -->
+
+                    <section class="entry-actions">
+
+                        <a href="edit.html"
+                           class="new-entry-button">
+                            + New Entry
+                        </a>
+
+                        <button id="edit-button"
+                                class="edit-button"
+                                type="button">
+                            Edit Entry
+                        </button>
+
+                        <button id="delete-button"
+                                class="delete-button"
+                                type="button">
+                            Delete Entry
+                        </button>
+
+                    </section>
+
+                </article>
+
+                <!-- Empty Journal -->
+
+                <section id="empty-journal" hidden>
+
+                    <div class="empty-journal-icon">✦</div>
+
+                    <h2>No Journal Entries Yet</h2>
+
+                    <p>
+                        Begin exploring the universe and save
+                        your first astronomy discovery.
+                    </p>
+
+                    <a href="edit.html" class="new-entry-button">
+                        + Create Your First Entry
+                    </a>
+
+                </section>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- ======================================
+         FOOTER
+    ======================================= -->
+
+    <footer>
+
+        <p>Stardrift</p>
+
+        <p>Explore. Discover. Remember.</p>
+
+    </footer>
+    <!-- Delete Confirmation Modal -->
+
+<dialog id="delete-modal" class="delete-modal">
+
+    <div class="delete-modal-icon">✕</div>
+
+    <h2 id="delete-modal-title">
+        Delete Journal Entry?
+    </h2>
+
+    <p id="delete-modal-message"></p>
+
+    <div class="delete-warning">
+        This action cannot be undone.
+    </div>
+
+    <div class="delete-modal-actions">
+
+        <button type="button" id="cancel-delete">
+            Cancel
+        </button>
+
+        <button type="button" id="confirm-delete">
+            Delete Entry
+        </button>
+
+    </div>
+
+</dialog>
+</body>
+
+</html>
+
