@@ -38,8 +38,6 @@
 
     <main class="journal-details">
 
-        <!-- Page Introduction -->
-
         <section class="page-heading">
 
             <a href="journal.html" class="back-link">
@@ -54,105 +52,159 @@
 
         <!-- Status Messages -->
 
-        <p id="loading-message">Loading journal entry...</p>
+        <p id="loading-message">Loading journal entries...</p>
 
         <p id="error-message" role="alert" hidden></p>
 
+        <p id="success-message" role="status" hidden></p>
+
         <!-- ======================================
-             JOURNAL RECORD
+             JOURNAL LAYOUT
         ======================================= -->
 
-        <article id="journal-entry" hidden>
+        <div class="details-layout">
 
-            <!-- Astronomy Photograph -->
+            <!-- All Journal Entries Sidebar -->
 
-            <section class="entry-image">
+            <aside class="journal-sidebar">
 
-                <img id="entry-image"
-                     alt="NASA astronomy photograph">
+                <div class="sidebar-heading">
 
-            </section>
+                    <h2>All Journal Entries</h2>
 
-            <!-- Entry Information -->
-
-            <section class="entry-information">
-
-                <div class="entry-heading">
-
-                    <h2 id="entry-title"></h2>
-
-                    <span id="entry-favorite"></span>
+                    <p id="entry-count">0 saved entries</p>
 
                 </div>
 
-                <p>
-                    <strong>Photograph Date:</strong>
-                    <span id="entry-date"></span>
-                </p>
+                <a href="edit.html" class="new-entry-button">
+                    + New Entry
+                </a>
 
-                <h3>Original NASA Title</h3>
+                <div id="entry-list"></div>
 
-                <p id="nasa-title"></p>
+            </aside>
 
-                <h3>About the Photograph</h3>
+            <!-- Selected Journal Entry -->
 
-                <p id="nasa-description"></p>
+            <div class="details-content">
 
-            </section>
+                <article id="journal-entry" hidden>
 
-            <!-- Personal Journal Information -->
+                    <!-- Astronomy Photograph -->
 
-            <section class="personal-information">
+                    <section class="entry-image">
 
-                <h2>My Journal</h2>
+                        <img id="entry-image"
+                             alt="NASA astronomy photograph">
 
-                <div class="journal-notes">
+                    </section>
 
-                    <h3>Personal Notes</h3>
+                    <!-- Entry Information -->
 
-                    <p id="entry-notes"></p>
+                    <section class="entry-information">
 
-                </div>
+                        <div class="entry-heading">
 
-                <div class="journal-observations">
+                            <h2 id="entry-title"></h2>
 
-                    <h3>Observations</h3>
+                            <span id="entry-favorite"></span>
 
-                    <p id="entry-observations"></p>
+                        </div>
 
-                </div>
+                        <p>
+                            <strong>Photograph Date:</strong>
+                            <span id="entry-date"></span>
+                        </p>
 
-                <div class="journal-rating">
+                        <h3>Original NASA Title</h3>
 
-                    <h3>My Rating</h3>
+                        <p id="nasa-title"></p>
 
-                    <p id="entry-rating"></p>
+                        <h3>About the Photograph</h3>
 
-                </div>
+                        <p id="nasa-description"></p>
 
-            </section>
+                    </section>
 
-            <!-- ======================================
-                 RECORD ACTIONS
-            ======================================= -->
+                    <!-- Personal Journal Information -->
 
-            <section class="entry-actions">
+                    <section class="personal-information">
 
-                <button id="edit-button"
-                        class="edit-button"
-                        type="button">
-                    Edit Entry
-                </button>
+                        <h2>My Journal</h2>
 
-                <button id="delete-button"
-                        class="delete-button"
-                        type="button">
-                    Delete Entry
-                </button>
+                        <div class="journal-notes">
 
-            </section>
+                            <h3>Personal Notes</h3>
 
-        </article>
+                            <p id="entry-notes"></p>
+
+                        </div>
+
+                        <div class="journal-observations">
+
+                            <h3>Observations</h3>
+
+                            <p id="entry-observations"></p>
+
+                        </div>
+
+                        <div class="journal-rating">
+
+                            <h3>My Rating</h3>
+
+                            <p id="entry-rating"></p>
+
+                        </div>
+
+                    </section>
+
+                    <!-- Record Actions -->
+
+                    <section class="entry-actions">
+
+                        <a href="edit.html"
+                           class="new-entry-button">
+                            + New Entry
+                        </a>
+
+                        <button id="edit-button"
+                                class="edit-button"
+                                type="button">
+                            Edit Entry
+                        </button>
+
+                        <button id="delete-button"
+                                class="delete-button"
+                                type="button">
+                            Delete Entry
+                        </button>
+
+                    </section>
+
+                </article>
+
+                <!-- Empty Journal -->
+
+                <section id="empty-journal" hidden>
+
+                    <div class="empty-journal-icon">✦</div>
+
+                    <h2>No Journal Entries Yet</h2>
+
+                    <p>
+                        Begin exploring the universe and save
+                        your first astronomy discovery.
+                    </p>
+
+                    <a href="edit.html" class="new-entry-button">
+                        + Create Your First Entry
+                    </a>
+
+                </section>
+
+            </div>
+
+        </div>
 
     </main>
 
@@ -167,7 +219,36 @@
         <p>Explore. Discover. Remember.</p>
 
     </footer>
+    <!-- Delete Confirmation Modal -->
 
+<dialog id="delete-modal" class="delete-modal">
+
+    <div class="delete-modal-icon">✕</div>
+
+    <h2 id="delete-modal-title">
+        Delete Journal Entry?
+    </h2>
+
+    <p id="delete-modal-message"></p>
+
+    <div class="delete-warning">
+        This action cannot be undone.
+    </div>
+
+    <div class="delete-modal-actions">
+
+        <button type="button" id="cancel-delete">
+            Cancel
+        </button>
+
+        <button type="button" id="confirm-delete">
+            Delete Entry
+        </button>
+
+    </div>
+
+</dialog>
 </body>
 
 </html>
+

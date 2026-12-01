@@ -1,26 +1,24 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Add/Edit Journal Entry | Stardrift</title>
 
+    <!-- Stylesheet -->
     <link rel="stylesheet" href="css/style.css">
 
+    <!-- JavaScript -->
     <script src="js/edit.js" defer></script>
 </head>
 
 <body class="edit-page">
 
-    <!-- =====================================
-         NAVIGATION
-    ====================================== -->
-
     <header class="edit-header">
+
         <nav class="edit-navbar">
 
             <a href="index.html" class="edit-logo">
@@ -34,29 +32,41 @@
             </div>
 
         </nav>
+
     </header>
 
-    <!-- =====================================
-         MAIN CONTENT
-    ====================================== -->
 
     <main class="edit-container">
 
-        <a href="journal.html" class="edit-back-link">
-            &larr; Back to My Journal
-        </a>
+        <!-- Back Navigation -->
+
+        <div class="edit-top-actions">
+
+            <a href="journal.html" class="edit-back-link">
+                &larr; Back to My Journal
+            </a>
+
+            <a href="edit.html" class="new-entry-button">
+                + New Entry
+            </a>
+
+        </div>
+
+
+        <!-- Page Heading -->
 
         <section class="edit-page-heading">
 
             <h1 id="page-title">Edit Journal Entry</h1>
 
-            <p>
-                Personalize your discoveries of the universe.
-            </p>
+            <p>Personalize your discoveries of the universe.</p>
 
         </section>
 
-        <!-- Loading and Feedback Messages -->
+
+        <!-- ==========================================
+             3. STATUS MESSAGES
+             ========================================== -->
 
         <p id="loading-message" hidden>
             Loading journal entry...
@@ -74,21 +84,79 @@
              hidden>
         </div>
 
-        <!-- =====================================
-             EDIT PAGE LAYOUT
-        ====================================== -->
+
+        <!-- ==========================================
+             4. ADD / EDIT PAGE LAYOUT
+             ========================================== -->
 
         <section class="edit-layout" id="edit-content">
 
-            <!-- NASA Photograph Preview -->
+
+            <!-- ==========================================
+                 5. PHOTOGRAPH SECTION
+                 ========================================== -->
 
             <article class="edit-preview">
+
+
+                <!-- NASA Photograph Selector -->
+
+                <div class="image-selector">
+
+                    <h2>Choose Your Photograph</h2>
+
+                    <p>
+                        Discover astronomy photographs
+                        from NASA's archive.
+                    </p>
+
+                    <!-- Date Selection -->
+
+                    <label for="photo-date">
+                        Select a Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="photo-date"
+                        min="1995-06-16"
+                    >
+
+                    <!-- Find Photograph -->
+
+                    <button type="button" id="find-photo">
+                        Find Photograph
+                    </button>
+
+                    <!-- Random Photograph -->
+
+                    <button type="button" id="random-photo">
+                        ✦ Random Photograph
+                    </button>
+
+                    <!-- Photograph Status -->
+
+                    <p id="photo-status" role="status"></p>
+
+                    <!-- Explore Gallery -->
+
+                    <a href="explore.html" class="browse-gallery">
+                        Browse Explore Gallery &rarr;
+                    </a>
+
+                </div>
+
+
+                <!-- Selected Photograph Preview -->
 
                 <img
                     id="preview-image"
                     src="https://cdn.esawebb.org/archives/images/screen/weic2205a.jpg"
                     alt="The Cosmic Cliffs"
                 >
+
+
+                <!-- Photograph Information -->
 
                 <div class="edit-preview-info">
 
@@ -111,13 +179,15 @@
 
             </article>
 
-            <!-- =====================================
-                 JOURNAL ENTRY FORM
-            ====================================== -->
+
+            <!-- ==========================================
+                 6. JOURNAL ENTRY FORM
+                 ========================================== -->
 
             <form id="journal-form" class="edit-form">
 
                 <h2>Your Journal Entry</h2>
+
 
                 <!-- Journal Title -->
 
@@ -138,6 +208,7 @@
 
                 </div>
 
+
                 <!-- Personal Notes -->
 
                 <div class="edit-form-group">
@@ -154,6 +225,7 @@
                     ></textarea>
 
                 </div>
+
 
                 <!-- Observations -->
 
@@ -172,28 +244,92 @@
 
                 </div>
 
-                <!-- Rating -->
+
+                <!-- ==========================================
+                     7. INTERACTIVE STAR RATING
+                     ========================================== -->
 
                 <div class="edit-form-group">
 
-                    <label for="entry-rating">
+                    <label id="rating-label">
                         Rating
                     </label>
 
-                    <select id="entry-rating" name="rating">
+                    <div class="star-rating"
+                         role="group"
+                         aria-labelledby="rating-label">
 
-                        <option value="">Not rated</option>
-                        <option value="1">★ — 1/5</option>
-                        <option value="2">★★ — 2/5</option>
-                        <option value="3">★★★ — 3/5</option>
-                        <option value="4">★★★★ — 4/5</option>
-                        <option value="5">★★★★★ — 5/5</option>
+                        <button
+                            type="button"
+                            class="rating-star"
+                            data-value="1"
+                            aria-label="1 star"
+                            aria-pressed="false"
+                        >★</button>
 
-                    </select>
+                        <button
+                            type="button"
+                            class="rating-star"
+                            data-value="2"
+                            aria-label="2 stars"
+                            aria-pressed="false"
+                        >★</button>
+
+                        <button
+                            type="button"
+                            class="rating-star"
+                            data-value="3"
+                            aria-label="3 stars"
+                            aria-pressed="false"
+                        >★</button>
+
+                        <button
+                            type="button"
+                            class="rating-star"
+                            data-value="4"
+                            aria-label="4 stars"
+                            aria-pressed="false"
+                        >★</button>
+
+                        <button
+                            type="button"
+                            class="rating-star"
+                            data-value="5"
+                            aria-label="5 stars"
+                            aria-pressed="false"
+                        >★</button>
+
+                    </div>
+
+
+                    <!-- Hidden Rating Value -->
+
+                    <input
+                        type="hidden"
+                        id="entry-rating"
+                        name="rating"
+                    >
+
+
+                    <!-- Rating Description -->
+
+                    <span id="rating-text">
+                        Not rated yet
+                    </span>
+
+
+                    <!-- Clear Rating -->
+
+                    <button type="button" id="clear-rating">
+                        Clear rating
+                    </button>
 
                 </div>
 
-                <!-- Favorite Status -->
+
+                <!-- ==========================================
+                     8. FAVORITE OPTION
+                     ========================================== -->
 
                 <div class="edit-favorite-group">
 
@@ -209,7 +345,10 @@
 
                 </div>
 
-                <!-- Form Buttons -->
+
+                <!-- ==========================================
+                     9. FORM ACTIONS
+                     ========================================== -->
 
                 <div class="edit-form-actions">
 
@@ -237,9 +376,10 @@
 
     </main>
 
-    <!-- =====================================
-         FOOTER
-    ====================================== -->
+
+    <!-- ==========================================
+         10. FOOTER
+         ========================================== -->
 
     <footer class="edit-footer">
 
@@ -250,4 +390,6 @@
     </footer>
 
 </body>
+
 </html>
+

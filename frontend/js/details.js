@@ -1,52 +1,234 @@
 
 "use strict";
 
-// ==========================================
-// STARD RIFT - JOURNAL ENTRY DETAILS
-// ==========================================
-
 const API_URL = "http://localhost:3000/api/entries";
 
-// Get the record ID from the webpage URL
 const params = new URLSearchParams(window.location.search);
-const entryId = params.get("id");
 
-// ==========================================
-// 1. RETRIEVE JOURNAL ENTRY
-// ==========================================
+let selectedId = params.get("id");
+let entries = [];
+let isDeleting = false;
 
-async function loadEntry() {
-    try {
-        if (!entryId) {
-            throw new Error("No journal entry was selected.");
-        }
+const entryList = document.querySelector("#entry-list");
+const entryCount = document.querySelector("#entry-count");
 
-        const response = await fetch(`${API_URL}/${entryId}`);
+const journalEntry = document.querySelector("#journal-entry");
+const emptyJournal = document.querySelector("#empty-journal");
 
-        if (!response.ok) {
-            throw new Error("Unable to retrieve journal entry.");
-        }
+const loadingMessage = document.querySelector("#loading-message");
+const errorMessage = document.querySelector("#error-message");
+const successMessage = document.querySelector("#success-message");
 
-        const entry = await response.json();
+const editButton = document.querySelector("#edit-button");
+const deleteButton = document.querySelector("#delete-button");
 
-        displayEntry(entry);
+const deleteModal = document.querySelector("#delete-modal");
+const deleteModalMessage = document.querySelector("#delete-modal-message");
 
-    } catch (error) {
-        showError(error.message);
+const cancelDelete = document.querySelector("#cancel-delete");
+const confirmDelete = document.querySelector("#confirm-delete");
+
+deleteModal.setAttribute(
+    "aria-labelledby",
+    "delete-modal-title"
+);
+
+deleteModal.setAttribute(
+    "aria-describedby",
+    "delete-modal-message"
+);
+
+
+async function requestData(url, options = {}) {
+
+    const response = await fetch(url, options);
+    const data = await response.json();
+
+    if (!response.ok) {
+
+        throw new Error(
+            data.error || "Something went wrong."
+        );
+
     }
+
+    return data;
 }
 
-// ==========================================
-// 2. DISPLAY JOURNAL ENTRY
-// ==========================================
+
+async function loadEntries() {
+
+    loadingMessage.hidden = false;
+    errorMessage.hidden = true;
+
+    try {
+
+        entries = await requestData(API_URL);
+
+        if (!Array.isArray(entries)) {
+            throw new Error("Invalid journal data received.");
+        }
+
+        if (entries.length === 0) {
+
+            showEmptyJournal();
+
+        } else {
+
+            const selectedEntry = entries.find(
+                entry => String(entry.id) === String(selectedId)
+            );
+
+            selectEntry(
+                selectedEntry ? selectedEntry.id : entries[0].id
+            );
+
+        }
+
+    } catch (error) {
+
+        showError(error.message);
+
+    } finally {
+
+        loadingMessage.hidden = true;
+
+    }
+
+}
+
+
+function renderEntryList() {
+
+    entryList.replaceChildren();
+
+    entryCount.textContent =
+        `${entries.length} saved ${entries.length === 1 ? "entry" : "entries"}`;
+
+    entries.forEach(entry => {
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "sidebar-entry";
+        button.disabled = isDeleting;
+
+        const isSelected =
+            String(entry.id) === String(selectedId);
+
+        button.classList.toggle("active", isSelected);
+
+        button.setAttribute("aria-pressed", isSelected);
+
+        const image = document.createElement("img");
+
+        image.src = entry.image_url;
+        image.alt = entry.nasa_title;
+        image.loading = "lazy";
+
+        const information = document.createElement("div");
+
+        information.className = "sidebar-entry-info";
+
+        const title = document.createElement("h3");
+
+        title.textContent = entry.title;
+
+        const date = document.createElement("p");
+
+        date.textContent = entry.image_date;
+
+        const rating = document.createElement("span");
+
+        rating.className = "sidebar-rating";
+
+        rating.textContent = entry.rating
+            ? "★".repeat(entry.rating) +
+              "☆".repeat(5 - entry.rating)
+            : "Not rated";
+
+        information.append(title, date, rating);
+
+        if (entry.is_favorite) {
+
+            const favorite = document.createElement("span");
+
+            favorite.className = "sidebar-favorite";
+            favorite.textContent = "♥";
+
+            information.appendChild(favorite);
+
+        }
+
+        button.append(image, information);
+
+        button.addEventListener("click", () => {
+
+            if (!isDeleting) {
+
+                successMessage.hidden = true;
+
+                selectEntry(entry.id);
+
+            }
+
+        });
+
+        entryList.appendChild(button);
+
+    });
+
+}
+
+
+function selectEntry(id) {
+
+    const entry = entries.find(
+        item => String(item.id) === String(id)
+    );
+
+    if (!entry) {
+
+        showError("Journal entry not found.");
+
+        return;
+
+    }
+
+    selectedId = entry.id;
+
+    const url = new URL(window.location.href);
+
+    url.searchParams.set("id", selectedId);
+
+    window.history.replaceState({}, "", url);
+
+    displayEntry(entry);
+
+    renderEntryList();
+
+}
+
 
 function displayEntry(entry) {
-    document.querySelector("#entry-image").src = entry.image_url;
-    document.querySelector("#entry-image").alt = entry.nasa_title;
 
-    document.querySelector("#entry-title").textContent = entry.title;
-    document.querySelector("#entry-date").textContent = entry.image_date;
-    document.querySelector("#nasa-title").textContent = entry.nasa_title;
+    errorMessage.hidden = true;
+    emptyJournal.hidden = true;
+
+    document.querySelector("#entry-image").src =
+        entry.image_url;
+
+    document.querySelector("#entry-image").alt =
+        entry.nasa_title;
+
+    document.querySelector("#entry-title").textContent =
+        entry.title;
+
+    document.querySelector("#entry-date").textContent =
+        entry.image_date;
+
+    document.querySelector("#nasa-title").textContent =
+        entry.nasa_title;
 
     document.querySelector("#nasa-description").textContent =
         entry.nasa_description;
@@ -58,47 +240,217 @@ function displayEntry(entry) {
         entry.observations || "No observations added.";
 
     document.querySelector("#entry-rating").textContent =
-        entry.rating ? `${entry.rating}/5` : "Not rated";
+        entry.rating
+            ? `${"★".repeat(entry.rating)}${"☆".repeat(5 - entry.rating)} (${entry.rating}/5)`
+            : "Not rated";
 
     document.querySelector("#entry-favorite").textContent =
-        entry.is_favorite ? "♥ Favorite" : "Not a favorite";
+        entry.is_favorite
+            ? "♥ Favorite"
+            : "Not a favorite";
 
-    // Display the journal record
-    document.querySelector("#loading-message").hidden = true;
-    document.querySelector("#journal-entry").hidden = false;
+    journalEntry.hidden = false;
+
 }
 
-// ==========================================
-// 3. ERROR HANDLING
-// ==========================================
+
+function showEmptyJournal() {
+
+    selectedId = null;
+
+    journalEntry.hidden = true;
+    emptyJournal.hidden = false;
+
+    const url = new URL(window.location.href);
+
+    url.searchParams.delete("id");
+
+    window.history.replaceState({}, "", url);
+
+    renderEntryList();
+
+}
+
 
 function showError(message) {
-    document.querySelector("#loading-message").hidden = true;
 
-    const errorMessage = document.querySelector("#error-message");
+    loadingMessage.hidden = true;
 
     errorMessage.textContent = message;
     errorMessage.hidden = false;
+
+    errorMessage.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
 }
 
-// ==========================================
-// 4. EDIT JOURNAL ENTRY
-// ==========================================
 
-document.querySelector("#edit-button").addEventListener("click", () => {
-    window.location.href = `edit.html?id=${entryId}`;
+function showSuccess(message) {
+
+    successMessage.textContent = message;
+    successMessage.hidden = false;
+
+}
+
+
+function updateButtons() {
+
+    editButton.disabled = isDeleting;
+    deleteButton.disabled = isDeleting;
+
+    deleteButton.textContent = isDeleting
+        ? "Deleting..."
+        : "Delete Entry";
+
+    entryList.querySelectorAll("button").forEach(button => {
+
+        button.disabled = isDeleting;
+
+    });
+
+}
+
+
+function confirmDeletion(title) {
+
+    return new Promise(resolve => {
+
+        deleteModalMessage.textContent =
+            `Are you sure you want to delete "${title}"? Your personal notes and observations will also be removed.`;
+
+        deleteModal.returnValue = "cancel";
+
+        deleteModal.addEventListener("close", () => {
+
+            resolve(
+                deleteModal.returnValue === "delete"
+            );
+
+        }, { once: true });
+
+        deleteModal.showModal();
+
+        cancelDelete.focus();
+
+    });
+
+}
+
+
+cancelDelete.addEventListener("click", () => {
+
+    deleteModal.close("cancel");
+
 });
 
-// ==========================================
-// 5. DELETE JOURNAL ENTRY
-// ==========================================
 
-document.querySelector("#delete-button").addEventListener("click", () => {
-    alert("Delete functionality will be tested separately.");
+confirmDelete.addEventListener("click", () => {
+
+    deleteModal.close("delete");
+
 });
 
-// ==========================================
-// 6. INITIALIZE PAGE
-// ==========================================
 
-loadEntry();
+deleteModal.addEventListener("cancel", () => {
+
+    deleteModal.returnValue = "cancel";
+
+});
+
+
+editButton.addEventListener("click", () => {
+
+    if (selectedId === null || isDeleting) {
+        return;
+    }
+
+    window.location.href =
+        `edit.html?id=${encodeURIComponent(selectedId)}`;
+
+});
+
+
+deleteButton.addEventListener("click", async () => {
+
+    if (selectedId === null || isDeleting || deleteModal.open) {
+        return;
+    }
+
+    const entry = entries.find(
+        item => String(item.id) === String(selectedId)
+    );
+
+    if (!entry) {
+        return;
+    }
+
+    const deletedId = entry.id;
+
+    const deletedIndex = entries.findIndex(
+        item => String(item.id) === String(deletedId)
+    );
+
+    const confirmed = await confirmDeletion(entry.title);
+
+    if (!confirmed) {
+        return;
+    }
+
+    isDeleting = true;
+
+    errorMessage.hidden = true;
+    successMessage.hidden = true;
+
+    updateButtons();
+
+    try {
+
+        await requestData(
+            `${API_URL}/${encodeURIComponent(deletedId)}`,
+            {
+                method: "DELETE"
+            }
+        );
+
+        entries = entries.filter(
+            item => String(item.id) !== String(deletedId)
+        );
+
+        if (entries.length > 0) {
+
+            const nextIndex = Math.min(
+                deletedIndex,
+                entries.length - 1
+            );
+
+            selectEntry(entries[nextIndex].id);
+
+        } else {
+
+            showEmptyJournal();
+
+        }
+
+        showSuccess("Journal entry deleted successfully!");
+
+    } catch (error) {
+
+        showError(error.message);
+
+    } finally {
+
+        isDeleting = false;
+
+        updateButtons();
+
+    }
+
+});
+
+
+loadEntries();
+
+
+

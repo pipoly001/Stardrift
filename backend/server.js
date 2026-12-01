@@ -69,36 +69,58 @@ app.get("/", (req, res) => {
 // 5. NASA ASTRONOMY PICTURE OF THE DAY
 // ==========================================
 
+
+// ==========================================
+// 5. NASA ASTRONOMY PICTURE OF THE DAY
+// Updated NASA WordPress API
+// ==========================================
+
 // GET /api/apod
-// Optional date: /api/apod?date=2026-11-20
+// Optional date: /api/apod?date=2022-07-13
 
 app.get("/api/apod", async (req, res) => {
+
   try {
-    const apiKey = process.env.NASA_API_KEY || "DEMO_KEY";
 
-    const nasaURL = new URL(
-      "https://api.nasa.gov/planetary/apod"
-    );
+    // Determine the requested date
 
-    nasaURL.searchParams.set("api_key", apiKey);
+    const today = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "America/New_York",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit"
+    }).format(new Date());
 
-    // Optional date for the Explore page
-    if (req.query.date) {
-      const date = req.query.date;
+    const date = req.query.date || today;
 
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
-        return res.status(400).json({
-          error: "Date must use YYYY-MM-DD format."
-        });
-      }
+    // Validate date format
 
-      nasaURL.searchParams.set("date", date);
+    if (
+      typeof date !== "string" ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
+      date < "1995-06-16" ||
+      date > today
+    ) {
+      return res.status(400).json({
+        error: "Please select a valid NASA photograph date."
+      });
     }
 
-    // Request astronomy data from NASA
+    // Convert YYYY-MM-DD to NASA's YYMMDD format
+
+    const nasaDate = date.slice(2).replace(/-/g, "");
+
+    // Updated NASA API endpoint
+
+    const nasaURL =
+      `https://science.nasa.gov/wp-json/wp/v2/apod-basic/${nasaDate}`;
+
+    // Request astronomy data
+
     const response = await fetch(nasaURL);
 
     if (!response.ok) {
+
       console.error("NASA API error:", response.status);
 
       return res.status(502).json({
@@ -107,18 +129,62 @@ app.get("/api/apod", async (req, res) => {
       });
     }
 
-    const data = await response.json();
+    const result = await response.json();
 
-    res.json(data);
+    const data = Array.isArray(result)
+      ? result[0]
+      : result;
+
+    if (!data || !data.title) {
+      return res.status(404).json({
+        error: "No astronomy entry found for this date."
+      });
+    }
+
+    // The new API uses hdurl for the actual image.
+    // Its url field points to the NASA article.
+
+    const imageURL = data.hdurl || "";
+
+    // Prevent placeholder images from being returned.
+
+    if (
+      data.media_type === "image" &&
+      (!imageURL || imageURL.includes("nasa-logo"))
+    ) {
+      return res.status(502).json({
+        error: "NASA did not provide a valid photograph for this date."
+      });
+    }
+
+    // Convert the new response into Stardrift's
+    // existing API format.
+
+    res.json({
+      date: data.date || date,
+      title: data.title,
+      explanation: data.explanation || "",
+      media_type: data.media_type,
+      url: data.media_type === "image"
+        ? imageURL
+        : data.url,
+      hdurl: imageURL,
+      permalink: data.permalink || data.url,
+      service_version: "apod-basic"
+    });
 
   } catch (error) {
+
     console.error("NASA request failed:", error.message);
 
     res.status(500).json({
       error: "An error occurred while contacting NASA."
     });
+
   }
+
 });
+
 
 // ==========================================
 // 6. JOURNAL ENTRY VALIDATION
