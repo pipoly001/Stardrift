@@ -22,10 +22,8 @@ const loadingMessage = document.querySelector("#loading-message");
 const errorMessage = document.querySelector("#error-message");
 const successMessage = document.querySelector("#success-message");
 
-const photoDate = document.querySelector("#photo-date");
-const findPhotoButton = document.querySelector("#find-photo");
-const randomPhotoButton = document.querySelector("#random-photo");
 const photoStatus = document.querySelector("#photo-status");
+const browseGallery = document.querySelector("#browse-gallery");
 
 const previewImage = document.querySelector("#preview-image");
 const previewTitle = document.querySelector("#preview-title");
@@ -52,9 +50,6 @@ const earliestDate = "1995-06-16";
 const today = new Date().toLocaleDateString("en-CA", {
     timeZone: "America/New_York"
 });
-
-photoDate.min = earliestDate;
-photoDate.max = today;
 
 
 async function requestData(url, options = {}) {
@@ -95,14 +90,14 @@ function cleanHTML(html) {
 function displayPhoto(photo) {
 
     currentPhoto = {
-        nasa_title: cleanHTML(photo.nasa_title),
+        nasa_title: photo.nasa_title,
         image_url: photo.image_url,
         image_date: photo.image_date,
-        nasa_description: cleanHTML(photo.nasa_description)
+        nasa_description: photo.nasa_description
     };
 
-    previewImage.src = currentPhoto.image_url;
     previewImage.alt = currentPhoto.nasa_title;
+    previewImage.src = currentPhoto.image_url;
     previewImage.hidden = false;
 
     previewTitle.textContent = currentPhoto.nasa_title;
@@ -110,8 +105,6 @@ function displayPhoto(photo) {
 
     previewDescription.textContent =
         currentPhoto.nasa_description;
-
-    photoDate.value = currentPhoto.image_date;
 
     updateButtons();
 }
@@ -128,45 +121,22 @@ function clearPhoto() {
     previewDate.textContent = "";
 
     previewDescription.textContent =
-        "Choose a NASA photograph to begin your journal entry.";
+        "Select a photograph from the Explore page.";
 
     updateButtons();
 }
 
 
-async function fetchNasaPhoto(date) {
-
-    const data = await requestData(
-        `${NASA_URL}?date=${encodeURIComponent(date)}`
-    );
+async function loadSelectedPhoto(date) {
 
     if (
-        data.media_type !== "image" ||
-        !data.url ||
-        data.url.includes("nasa-logo")
+        !date ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
+        date < earliestDate ||
+        date > today
     ) {
-        return null;
-    }
 
-    return {
-        nasa_title: cleanHTML(data.title),
-        image_url: data.url,
-        image_date: data.date,
-        nasa_description: cleanHTML(data.explanation)
-    };
-}
-
-
-async function findPhoto(date) {
-
-    if (isLoadingPhoto || isSaving) {
-        return;
-    }
-
-    if (!date || date < earliestDate || date > today) {
-
-        photoStatus.textContent =
-            "Please select a valid photograph date.";
+        showError("Please select a valid photograph from Explore.");
 
         return;
     }
@@ -174,99 +144,55 @@ async function findPhoto(date) {
     isLoadingPhoto = true;
 
     photoStatus.textContent =
-        "Searching NASA's archive...";
+        "Loading your selected photograph...";
 
     updateButtons();
 
     try {
 
-        const photo = await fetchNasaPhoto(date);
+        const data = await requestData(
+            `${NASA_URL}?date=${encodeURIComponent(date)}`
+        );
 
-        if (!photo) {
+        const imageURL = data.hdurl || data.url;
 
-            photoStatus.textContent =
-                "No valid photograph is available for this date. Please choose another date.";
+        if (
+            data.media_type !== "image" ||
+            !imageURL ||
+            imageURL.includes("nasa-logo")
+        ) {
 
-            return;
+            throw new Error(
+                "This discovery is not a valid astronomy photograph."
+            );
         }
 
-        displayPhoto(photo);
+        displayPhoto({
+
+            nasa_title: cleanHTML(data.title),
+            image_url: imageURL,
+            image_date: data.date || date,
+            nasa_description: cleanHTML(data.explanation)
+
+        });
 
         photoStatus.textContent =
             "Photograph selected successfully!";
 
-    } catch (error) {
+        if (browseGallery) {
 
-        photoStatus.textContent = error.message;
-
-    } finally {
-
-        isLoadingPhoto = false;
-
-        updateButtons();
-    }
-}
-
-
-findPhotoButton.addEventListener("click", () => {
-
-    findPhoto(photoDate.value);
-
-});
-
-
-function generateRandomDate() {
-
-    const start = Date.parse(earliestDate);
-    const end = Date.parse(today);
-
-    const randomTime =
-        start + Math.random() * (end - start);
-
-    return new Date(randomTime)
-        .toISOString()
-        .split("T")[0];
-}
-
-
-randomPhotoButton.addEventListener("click", async () => {
-
-    if (isLoadingPhoto || isSaving) {
-        return;
-    }
-
-    isLoadingPhoto = true;
-
-    photoStatus.textContent =
-        "Discovering a random photograph...";
-
-    updateButtons();
-
-    try {
-
-        for (let attempt = 0; attempt < 5; attempt++) {
-
-            const randomDate = generateRandomDate();
-
-            const photo = await fetchNasaPhoto(randomDate);
-
-            if (photo) {
-
-                displayPhoto(photo);
-
-                photoStatus.textContent =
-                    "A new discovery awaits!";
-
-                return;
-            }
+            browseGallery.textContent =
+                "Choose a Different Photograph →";
         }
 
-        photoStatus.textContent =
-            "No photograph found. Please try again.";
-
     } catch (error) {
 
-        photoStatus.textContent = error.message;
+        clearPhoto();
+
+        photoStatus.textContent =
+            "Please return to Explore to select a photograph.";
+
+        showError(error.message);
 
     } finally {
 
@@ -274,8 +200,7 @@ randomPhotoButton.addEventListener("click", async () => {
 
         updateButtons();
     }
-
-});
+}
 
 
 previewImage.addEventListener("error", () => {
@@ -284,10 +209,20 @@ previewImage.addEventListener("error", () => {
         return;
     }
 
-    clearPhoto();
+    previewImage.hidden = true;
 
-    photoStatus.textContent =
-        "This photograph could not be loaded. Please select another one.";
+    if (isEditMode) {
+
+        photoStatus.textContent =
+            "The saved photograph is unavailable, but you can still edit your journal.";
+
+    } else {
+
+        clearPhoto();
+
+        photoStatus.textContent =
+            "This photograph could not be loaded. Please return to Explore.";
+    }
 
 });
 
@@ -296,6 +231,10 @@ async function loadEntry() {
 
     loadingMessage.hidden = false;
     editContent.hidden = true;
+
+    isLoadingPhoto = true;
+
+    updateButtons();
 
     try {
 
@@ -315,6 +254,9 @@ async function loadEntry() {
 
         displayStars(Number(ratingInput.value));
 
+        photoStatus.textContent =
+            "You are editing an existing journal entry.";
+
         editContent.hidden = false;
 
     } catch (error) {
@@ -323,6 +265,7 @@ async function loadEntry() {
 
     } finally {
 
+        isLoadingPhoto = false;
         loadingMessage.hidden = true;
 
         updateButtons();
@@ -401,7 +344,9 @@ form.addEventListener("submit", async (event) => {
 
     if (!currentPhoto) {
 
-        showError("Please select a photograph first.");
+        showError(
+            "Please select a photograph from Explore first."
+        );
 
         return;
     }
@@ -484,15 +429,6 @@ form.addEventListener("submit", async (event) => {
 
 function updateButtons() {
 
-    findPhotoButton.disabled =
-        isLoadingPhoto || isSaving;
-
-    randomPhotoButton.disabled =
-        isLoadingPhoto || isSaving;
-
-    photoDate.disabled =
-        isLoadingPhoto || isSaving;
-
     saveButton.disabled =
         !currentPhoto || isLoadingPhoto || isSaving;
 
@@ -519,6 +455,13 @@ function showError(message) {
 
 async function initializePage() {
 
+    if (!isEditMode && !selectedDate) {
+
+        window.location.replace("explore.html");
+
+        return;
+    }
+
     clearPhoto();
 
     displayStars(0);
@@ -526,6 +469,10 @@ async function initializePage() {
     if (isEditMode) {
 
         pageTitle.textContent = "Edit Journal Entry";
+
+        if (browseGallery) {
+            browseGallery.hidden = true;
+        }
 
         cancelButton.href =
             `details.html?id=${encodeURIComponent(entryId)}`;
@@ -536,20 +483,15 @@ async function initializePage() {
 
         pageTitle.textContent = "Add Journal Entry";
 
-        cancelButton.href = "journal.html";
+        cancelButton.href = "explore.html";
 
         form.reset();
 
         displayStars(0);
 
-        photoDate.value = selectedDate || today;
-
         editContent.hidden = false;
 
-        if (selectedDate) {
-
-            await findPhoto(selectedDate);
-        }
+        await loadSelectedPhoto(selectedDate);
     }
 
     updateButtons();
@@ -557,5 +499,6 @@ async function initializePage() {
 
 
 initializePage();
+
 
 

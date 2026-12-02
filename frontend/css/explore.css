@@ -1,0 +1,428 @@
+
+/* ==========================================
+   STARDRIFT - EXPLORE PAGE
+   ========================================== */
+
+
+/* ==========================================
+   1. BASE STYLES
+   ========================================== */
+
+#explore-page {
+    margin: 0;
+    min-height: 100vh;
+    background: #080d1a;
+    color: #f5f3ff;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+#explore-page [hidden] {
+    display: none !important;
+}
+
+
+/* ==========================================
+   2. HEADER AND NAVIGATION
+   ========================================== */
+
+#explore-page .site-header {
+    background: #0c1425;
+    border-bottom: 1px solid rgba(167, 139, 250, 0.15);
+    padding: 0;
+}
+
+#explore-page .navbar {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 1px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+#explore-page .logo-img {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+}
+
+#explore-page .logo-img img {
+    display: block;
+    width: 250px;
+    max-width: 100%;
+    height: auto;
+    margin: 0;
+}
+
+#explore-page .nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+#explore-page .nav-links a {
+    color: #b9c1d3;
+    text-decoration: none;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+#explore-page .nav-links a:hover,
+#explore-page .nav-links a.active {
+    color: #a78bfa;
+}
+
+
+/* ==========================================
+   3. MAIN CONTAINER
+   ========================================== */
+
+#explore-page .explore-container {
+    width: 86%;
+    max-width: 1150px;
+    margin: auto;
+    padding: 65px 0;
+}
+
+
+/* ==========================================
+   4. HERO SECTION
+   ========================================== */
+
+#explore-page .explore-hero {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+#explore-page .eyebrow {
+    color: #67d5e8;
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+#explore-page .explore-hero h1 {
+    font-size: clamp(36px, 6vw, 58px);
+    margin: 20px 0;
+    letter-spacing: -2px;
+}
+
+#explore-page .explore-hero h1 span {
+    color: #a78bfa;
+}
+
+#explore-page .hero-description {
+    max-width: 600px;
+    margin: auto;
+    color: #aab5c9;
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+
+/* ==========================================
+   5. DATE SEARCH CARD
+   ========================================== */
+
+#explore-page .explore-search {
+    background: #111b30;
+    border: 1px solid rgba(167, 139, 250, 0.2);
+    border-radius: 18px;
+    padding: 30px;
+    margin-bottom: 30px;
+}
+
+#explore-page .search-heading h2 {
+    margin-top: 0;
+    font-size: 22px;
+}
+
+#explore-page .search-heading p {
+    color: #9ca9c0;
+    font-size: 14px;
+}
+
+#explore-page #date-search-form {
+    display: flex;
+    align-items: end;
+    gap: 18px;
+    margin-top: 25px;
+}
+
+#explore-page .date-input-group {
+    flex: 1;
+    min-width: 0;
+}
+
+#explore-page .date-input-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: #c4b5fd;
+}
+
+#explore-page #apod-date {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    border-radius: 9px;
+    border: 1px solid #34415c;
+    background: #080d1a;
+    color: white;
+    font-size: 14px;
+    color-scheme: dark;
+}
+
+#explore-page #apod-date:focus {
+    outline: none;
+    border-color: #a78bfa;
+}
+
+
+/* ==========================================
+   6. BUTTONS
+   ========================================== */
+
+#explore-page button {
+    border: none;
+    border-radius: 9px;
+    padding: 14px 23px;
+    background: linear-gradient(135deg, #8b5cf6, #6366f1);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#explore-page button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(139, 92, 246, 0.3);
+}
+
+#explore-page button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+#explore-page button:focus-visible {
+    outline: 2px solid #c4b5fd;
+    outline-offset: 4px;
+}
+
+
+/* Surprise Me Button */
+
+#explore-page #random-button {
+    background: transparent;
+    border: 1px solid #a78bfa;
+    color: #c4b5fd;
+}
+
+#explore-page #random-button:hover:not(:disabled) {
+    background: rgba(167, 139, 250, 0.12);
+    box-shadow: 0 5px 20px rgba(139, 92, 246, 0.2);
+}
+
+
+/* Save to Journal Button */
+
+#explore-page #save-journal-button {
+    display: block;
+    margin: 25px auto 0;
+    width: fit-content;
+}
+
+
+/* ==========================================
+   7. STATUS MESSAGES
+   ========================================== */
+
+#explore-page .explore-status {
+    text-align: center;
+    color: #67d5e8;
+    padding: 15px;
+    line-height: 1.6;
+}
+
+#explore-page .explore-status.error {
+    color: #fca5a5;
+}
+
+
+/* ==========================================
+   8. NASA RESULT CARD
+   ========================================== */
+
+#explore-page .apod-result {
+    overflow: hidden;
+    background: #111b30;
+    border: 1px solid rgba(167, 139, 250, 0.2);
+    border-radius: 18px;
+}
+
+
+/* Astronomy Photograph */
+
+#explore-page .apod-image-wrapper {
+    background: #080d1a;
+    text-align: center;
+}
+
+#explore-page #apod-image {
+    display: block;
+    width: 100%;
+    max-height: 600px;
+    object-fit: contain;
+}
+
+
+/* Photograph Information */
+
+#explore-page .apod-information {
+    padding: 30px;
+}
+
+#explore-page .apod-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: #67d5e8;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    flex-wrap: wrap;
+}
+
+#explore-page #apod-title {
+    font-size: 28px;
+    margin: 20px 0;
+}
+
+#explore-page #apod-explanation {
+    color: #b9c1d3;
+    font-size: 15px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+
+/* Astronomy Videos */
+
+#explore-page #apod-video {
+    margin-top: 20px;
+}
+
+#explore-page #apod-video a {
+    color: #67d5e8;
+}
+
+#explore-page #apod-video a:hover {
+    color: #a78bfa;
+}
+
+
+/* ==========================================
+   9. FOOTER
+   ========================================== */
+
+#explore-page .site-footer {
+    text-align: center;
+    padding: 25px;
+    background: #0c1425;
+    border-top: 1px solid rgba(167, 139, 250, 0.15);
+    color: #8793aa;
+    font-size: 13px;
+}
+
+
+/* ==========================================
+   10. RESPONSIVE DESIGN
+   ========================================== */
+
+@media (max-width: 768px) {
+
+    #explore-page .navbar {
+        flex-direction: column;
+        padding: 10px 20px 20px;
+        gap: 15px;
+    }
+
+    #explore-page .nav-links {
+        gap: 18px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    #explore-page .nav-links a {
+        font-size: 16px;
+    }
+
+    #explore-page #date-search-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+}
+
+
+@media (max-width: 650px) {
+
+    #explore-page .explore-container {
+        width: 90%;
+        padding: 40px 0;
+    }
+
+    #explore-page .explore-hero {
+        margin-bottom: 35px;
+    }
+
+    #explore-page .apod-information {
+        padding: 20px;
+    }
+
+    #explore-page #apod-title {
+        font-size: 23px;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    #explore-page .logo-img img {
+        width: 220px;
+    }
+
+    #explore-page .explore-search {
+        padding: 20px;
+    }
+
+    #explore-page .explore-hero h1 {
+        font-size: 36px;
+    }
+
+    #explore-page #save-journal-button {
+        width: 100%;
+    }
+
+}
+
+
+/* ==========================================
+   11. ACCESSIBILITY
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #explore-page button,
+    #explore-page .nav-links a {
+        transition: none;
+    }
+
+    #explore-page button:hover:not(:disabled) {
+        transform: none;
+    }
+
+}
+

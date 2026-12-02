@@ -37,20 +37,25 @@ body.edit-page {
 
 .edit-page .edit-navbar {
     max-width: 1300px;
-    margin: auto;
+    margin: 0 auto;
     padding: 1px 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-
 }
+
+.edit-page .logo-img {
+    display: flex;
+    align-items: center;
+}
+
 .edit-page .logo-img img {
+    display: block;
     width: 250px;
-    height: auto;
+    max-width: 100%;
     height: auto;
     margin: 0;
 }
-    
 .edit-page .edit-nav-links {
     display: flex;
     align-items: center;
@@ -60,14 +65,13 @@ body.edit-page {
 .edit-page .edit-nav-links a {
     color: #cbd5e1;
     text-decoration: none;
-    font-size: 15px;
+    font-size: 18px;
     transition: color 0.2s ease;
 }
 
 .edit-page .edit-nav-links a:hover {
     color: #a5b4fc;
 }
-
 
 .edit-page .edit-container {
     width: 90%;

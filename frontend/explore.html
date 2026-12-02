@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore beautiful astronomy photographs with Stardrift.">
+    <title>Explore | Stardrift</title>
+    <link rel="stylesheet" href="css/explore.css">
+    <script src="js/explore.js" defer></script>
+</head>
+<body id="explore-page">
+    <!-- Navigation -->
+     <header class="site-header">
+        <nav class="navbar">
+            <a class="logo-img" href="index.html"><img src="css/StardriftLogo.png" alt="Stardrift Logo"></a>
+
+             <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="explore.html" class="active">Explore</a>
+                <a href="journal.html">My Journal</a>
+            </div>
+        </nav>
+    </header>
+
+
+    <main class="explore-container">
+
+
+        <!-- Page Introduction -->
+        <section class="explore-hero">
+            <p class="eyebrow">YOUR WINDOW TO THE UNIVERSE</p>
+
+
+            <h1>Discover the <span>Universe.</span></h1>
+
+
+            <p class="hero-description">
+                Explore breathtaking astronomy photographs from NASA.
+                Every image tells a story about our incredible universe.
+            </p>
+        </section>
+
+
+        <!-- Date Search -->
+        <section class="explore-search">
+            <div class="search-heading">
+                <h2>Find Your Cosmic Moment</h2>
+                <p>Choose a date to discover NASA's astronomy picture.</p>
+            </div>
+
+
+            <form id="date-search-form">
+                <div class="date-input-group">
+                    <label for="apod-date">Select a date</label>
+
+
+                    <input
+                        type="date"
+                        id="apod-date"
+                        name="date"
+                        min="1995-06-16"
+                        required
+                    >
+                </div>
+
+
+                <button type="submit" id="search-button">
+                    Explore Universe ✦
+                </button>
+
+                <button type="button" id="random-button">
+                    Surprise Me ✦
+                </button>
+            </form>
+        </section>
+        <!-- Status Messages -->
+        <div id="explore-status" class="explore-status"
+             role="status" aria-live="polite"></div>
+
+
+        <!-- NASA Image Result -->
+        <section id="apod-result" class="apod-result" hidden>
+
+
+            <div class="apod-image-wrapper">
+                <img id="apod-image" src="" alt="NASA astronomy photograph">
+            </div>
+
+
+            <div class="apod-information">
+
+
+                <div class="apod-meta">
+                    <span>NASA ASTRONOMY PICTURE</span>
+                    <span id="apod-date-display"></span>
+                </div>
+
+
+                <h2 id="apod-title"></h2>
+
+
+                <p id="apod-explanation"></p>
+
+
+                <div id="apod-video" hidden>
+                    <p>This discovery is available as a video.</p>
+                    <a id="apod-video-link" href="" target="_blank"
+                       rel="noopener noreferrer">
+                        Watch NASA video ↗
+                    </a>
+                </div>
+
+
+                <button type="button" id="save-journal-button">
+                    ♡ Save to My Journal
+                </button>
+
+
+            </div>
+        </section>
+
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <p>✦ Stardrift — Explore Beyond the Stars</p>
+        <p>Discover. Learn. Remember.</p>
+    </footer>
+        </nav>
+     </header>
+   
+</body>
+</html>

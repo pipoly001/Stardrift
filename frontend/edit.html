@@ -21,7 +21,8 @@
 
         <nav class="edit-navbar">
 
-                <a class="logo-img" href="index.html"><img src="css/StardriftLogo.png" alt="Stardrift Logo"></a>
+            <a class="logo-img" href="index.html">
+                <img src="css/StardriftLogo.png" alt="Stardrift Logo">
             </a>
 
             <div class="edit-nav-links">
@@ -45,7 +46,7 @@
                 &larr; Back to My Journal
             </a>
 
-            <a href="edit.html" class="new-entry-button">
+            <a href="explore.html" class="new-entry-button">
                 + New Entry
             </a>
 
@@ -56,16 +57,14 @@
 
         <section class="edit-page-heading">
 
-            <h1 id="page-title">Edit Journal Entry</h1>
+            <h1 id="page-title">Add Journal Entry</h1>
 
             <p>Personalize your discoveries of the universe.</p>
 
         </section>
 
 
-        <!-- ==========================================
-             3. STATUS MESSAGES
-             ========================================== -->
+        <!-- Status Messages -->
 
         <p id="loading-message" hidden>
             Loading journal entry...
@@ -84,62 +83,29 @@
         </div>
 
 
-        <!-- ==========================================
-             4. ADD / EDIT PAGE LAYOUT
-             ========================================== -->
+        <!-- Add / Edit Page Layout -->
 
         <section class="edit-layout" id="edit-content">
 
 
-            <!-- ==========================================
-                 5. PHOTOGRAPH SECTION
-                 ========================================== -->
+            <!-- Photograph Section -->
 
             <article class="edit-preview">
 
-
-                <!-- NASA Photograph Selector -->
-
                 <div class="image-selector">
 
-                    <h2>Choose Your Photograph</h2>
+                    <h2>Selected Photograph</h2>
 
                     <p>
-                        Discover astronomy photographs
-                        from NASA's archive.
+                        Personalize your astronomy discovery
+                        with your own notes and observations.
                     </p>
-
-                    <!-- Date Selection -->
-
-                    <label for="photo-date">
-                        Select a Date
-                    </label>
-
-                    <input
-                        type="date"
-                        id="photo-date"
-                        min="1995-06-16"
-                    >
-
-                    <!-- Find Photograph -->
-
-                    <button type="button" id="find-photo">
-                        Find Photograph
-                    </button>
-
-                    <!-- Random Photograph -->
-
-                    <button type="button" id="random-photo">
-                        ✦ Random Photograph
-                    </button>
-
-                    <!-- Photograph Status -->
 
                     <p id="photo-status" role="status"></p>
 
-                    <!-- Explore Gallery -->
-
-                    <a href="explore.html" class="browse-gallery">
+                    <a href="explore.html"
+                       id="browse-gallery"
+                       class="browse-gallery">
                         Browse Explore Gallery &rarr;
                     </a>
 
@@ -150,8 +116,8 @@
 
                 <img
                     id="preview-image"
-                    src="https://cdn.esawebb.org/archives/images/screen/weic2205a.jpg"
-                    alt="The Cosmic Cliffs"
+                    alt="Selected NASA astronomy photograph"
+                    hidden
                 >
 
 
@@ -160,18 +126,15 @@
                 <div class="edit-preview-info">
 
                     <h2 id="preview-title">
-                        The Cosmic Cliffs
+                        No Photograph Selected
                     </h2>
 
-                    <p id="preview-date">
-                        2022-07-12
-                    </p>
+                    <p id="preview-date"></p>
 
                     <h3>About the Photograph</h3>
 
                     <p id="preview-description">
-                        A region of star formation captured
-                        by the James Webb Space Telescope.
+                        Select a photograph from the Explore page.
                     </p>
 
                 </div>
@@ -179,9 +142,7 @@
             </article>
 
 
-            <!-- ==========================================
-                 6. JOURNAL ENTRY FORM
-                 ========================================== -->
+            <!-- Journal Entry Form -->
 
             <form id="journal-form" class="edit-form">
 
@@ -244,9 +205,7 @@
                 </div>
 
 
-                <!-- ==========================================
-                     7. INTERACTIVE STAR RATING
-                     ========================================== -->
+                <!-- Interactive Star Rating -->
 
                 <div class="edit-form-group">
 
@@ -326,9 +285,7 @@
                 </div>
 
 
-                <!-- ==========================================
-                     8. FAVORITE OPTION
-                     ========================================== -->
+                <!-- Favorite Option -->
 
                 <div class="edit-favorite-group">
 
@@ -345,9 +302,7 @@
                 </div>
 
 
-                <!-- ==========================================
-                     9. FORM ACTIONS
-                     ========================================== -->
+                <!-- Form Actions -->
 
                 <div class="edit-form-actions">
 
@@ -355,8 +310,9 @@
                         type="submit"
                         id="save-button"
                         class="edit-save-button"
+                        disabled
                     >
-                        Save Changes
+                        Save Entry
                     </button>
 
                     <a
@@ -376,9 +332,7 @@
     </main>
 
 
-    <!-- ==========================================
-         10. FOOTER
-         ========================================== -->
+    <!-- Footer -->
 
     <footer class="edit-footer">
 
@@ -391,4 +345,5 @@
 </body>
 
 </html>
+
 
