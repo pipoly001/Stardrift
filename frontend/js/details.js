@@ -1,7 +1,7 @@
 
 "use strict";
 
-const API_URL = "http://localhost:3000/api/entries";
+const API_URL = `${AUTH_API_BASE}/entries`;
 
 const params = new URLSearchParams(window.location.search);
 
@@ -40,16 +40,11 @@ deleteModal.setAttribute(
 
 
 async function requestData(url, options = {}) {
-
-    const response = await fetch(url, options);
+    const response = await authenticatedFetch(url, options);
     const data = await response.json();
 
     if (!response.ok) {
-
-        throw new Error(
-            data.error || "Something went wrong."
-        );
-
+        throw new Error(data.error || "Something went wrong.");
     }
 
     return data;
@@ -450,7 +445,9 @@ deleteButton.addEventListener("click", async () => {
 });
 
 
-loadEntries();
+if (requireLogin()) {
+    loadEntries();
+}
 
 
 

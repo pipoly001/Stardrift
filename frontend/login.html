@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unlock Journal | Stardrift</title>
+    <link rel="stylesheet" href="css/login.css">
+    <script src="js/auth.js" defer></script>
+</head>
+<body>
+
+    <main class="login-container">
+
+        <section class="login-card">
+
+            <a href="index.html">
+                <img src="css/StardriftLogo.png"
+                     alt="Stardrift"
+                     class="logo">
+            </a>
+
+            <span class="eyebrow">YOUR PERSONAL SPACE JOURNAL</span>
+
+            <h1>Unlock Your Journal</h1>
+
+            <p class="description">
+                Enter your journal password to continue
+                exploring your personal cosmic discoveries.
+            </p>
+
+            <form id="login-form">
+
+                <label for="password">Journal Password</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <p id="error-message" role="alert" hidden></p>
+
+                <button type="submit" id="login-button">
+                    Unlock Journal
+                </button>
+
+            </form>
+
+            <a href="explore.html" class="back-link">
+                ← Return to Explore
+            </a>
+
+        </section>
+
+        <footer>
+            Stardrift • Discover the universe, one photograph at a time.
+        </footer>
+
+    </main>
+
+</body>
+</html>

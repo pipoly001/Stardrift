@@ -13,6 +13,9 @@
 
 const express = require("express");
 const cors = require("cors");
+const jwt = require("jsonwebtoken");
+const crypto = require("crypto");
+const { rateLimit } = require("express-rate-limit");
 const { createClient } = require("@supabase/supabase-js");
 
 require("dotenv").config();
@@ -45,7 +48,101 @@ app.use(express.json({ limit: "100kb" }));
 
 
 // ==========================================
-// 3. SUPABASE DATABASE CONNECTION
+// 3. AUTHENTICATION CONFIGURATION
+// ==========================================
+
+const JOURNAL_PASSWORD = process.env.JOURNAL_PASSWORD;
+const JWT_SECRET = process.env.JWT_SECRET;
+
+const authConfigured = Boolean(
+  JOURNAL_PASSWORD &&
+  JWT_SECRET &&
+  JWT_SECRET.length >= 32
+);
+
+const loginLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 20,
+  standardHeaders: "draft-7",
+  legacyHeaders: false,
+  skipSuccessfulRequests: true,
+  keyGenerator: () => "stardrift-login",
+  message: {
+    error: "Too many login attempts. Please try again in 15 minutes."
+  }
+});
+
+function passwordsMatch(input, expected) {
+
+  const inputHash = crypto
+    .createHash("sha256")
+    .update(input)
+    .digest();
+
+  const expectedHash = crypto
+    .createHash("sha256")
+    .update(expected)
+    .digest();
+
+  return crypto.timingSafeEqual(inputHash, expectedHash);
+
+}
+
+function requireAuth(req, res, next) {
+
+  res.set("Cache-Control", "no-store");
+
+  if (!authConfigured) {
+
+    return res.status(503).json({
+      error: "Journal authentication is not configured."
+    });
+
+  }
+
+  const authorization = req.headers.authorization || "";
+
+  if (!authorization.startsWith("Bearer ")) {
+
+    return res.status(401).json({
+      error: "Please unlock your journal first."
+    });
+
+  }
+
+  const token = authorization.slice(7);
+
+  try {
+
+    const decoded = jwt.verify(token, JWT_SECRET, {
+      algorithms: ["HS256"],
+      issuer: "stardrift",
+      audience: "stardrift-journal"
+    });
+
+    if (decoded.role !== "journal-user") {
+
+      return res.status(403).json({
+        error: "Access denied."
+      });
+
+    }
+
+    next();
+
+  } catch {
+
+    return res.status(401).json({
+      error: "Your session is invalid or has expired. Please log in again."
+    });
+
+  }
+
+}
+
+
+// ==========================================
+// 4. SUPABASE DATABASE CONNECTION
 // ==========================================
 
 const supabaseURL = process.env.SUPABASE_URL;
@@ -65,7 +162,6 @@ if (supabaseURL && supabaseKey) {
 
 }
 
-
 function checkDatabase(req, res, next) {
 
   if (!supabase) {
@@ -77,11 +173,12 @@ function checkDatabase(req, res, next) {
   }
 
   next();
+
 }
 
 
 // ==========================================
-// 4. HOME / TEST ROUTE
+// 5. HOME / TEST ROUTE
 // ==========================================
 
 app.get("/", (req, res) => {
@@ -95,7 +192,62 @@ app.get("/", (req, res) => {
 
 
 // ==========================================
-// 5. NASA ASTRONOMY PICTURE OF THE DAY
+// 6. JOURNAL LOGIN
+// ==========================================
+
+app.post("/api/login", loginLimiter, (req, res) => {
+
+  res.set("Cache-Control", "no-store");
+
+  if (!authConfigured) {
+
+    return res.status(503).json({
+      error: "Journal authentication is not configured."
+    });
+
+  }
+
+  const { password } = req.body || {};
+
+  if (typeof password !== "string" || !password) {
+
+    return res.status(400).json({
+      error: "Please enter the journal password."
+    });
+
+  }
+
+  if (!passwordsMatch(password, JOURNAL_PASSWORD)) {
+
+    return res.status(401).json({
+      error: "Incorrect journal password."
+    });
+
+  }
+
+  const token = jwt.sign(
+    {
+      role: "journal-user"
+    },
+    JWT_SECRET,
+    {
+      algorithm: "HS256",
+      expiresIn: "8h",
+      issuer: "stardrift",
+      audience: "stardrift-journal"
+    }
+  );
+
+  res.json({
+    message: "Journal unlocked successfully!",
+    token
+  });
+
+});
+
+
+// ==========================================
+// 7. NASA ASTRONOMY PICTURE OF THE DAY
 // ==========================================
 
 app.get("/api/apod", async (req, res) => {
@@ -198,7 +350,14 @@ app.get("/api/apod", async (req, res) => {
 
 
 // ==========================================
-// 6. JOURNAL ENTRY VALIDATION
+// 8. PROTECT ALL JOURNAL ROUTES
+// ==========================================
+
+app.use("/api/entries", requireAuth);
+
+
+// ==========================================
+// 9. JOURNAL ENTRY VALIDATION
 // ==========================================
 
 function validateEntry(entry) {
@@ -288,8 +447,8 @@ function validateEntry(entry) {
   }
 
   return null;
-}
 
+}
 
 function getEntryData(entry) {
 
@@ -309,7 +468,7 @@ function getEntryData(entry) {
 
 
 // ==========================================
-// 7. GET ALL JOURNAL ENTRIES
+// 10. GET ALL JOURNAL ENTRIES
 // ==========================================
 
 app.get("/api/entries", checkDatabase, async (req, res) => {
@@ -339,7 +498,7 @@ app.get("/api/entries", checkDatabase, async (req, res) => {
 
 
 // ==========================================
-// 8. GET A SINGLE JOURNAL ENTRY
+// 11. GET A SINGLE JOURNAL ENTRY
 // ==========================================
 
 app.get("/api/entries/:id", checkDatabase, async (req, res) => {
@@ -380,7 +539,7 @@ app.get("/api/entries/:id", checkDatabase, async (req, res) => {
 
 
 // ==========================================
-// 9. CREATE A JOURNAL ENTRY
+// 12. CREATE A JOURNAL ENTRY
 // ==========================================
 
 app.post("/api/entries", checkDatabase, async (req, res) => {
@@ -423,7 +582,7 @@ app.post("/api/entries", checkDatabase, async (req, res) => {
 
 
 // ==========================================
-// 10. UPDATE A JOURNAL ENTRY
+// 13. UPDATE A JOURNAL ENTRY
 // ==========================================
 
 app.put("/api/entries/:id", checkDatabase, async (req, res) => {
@@ -481,7 +640,7 @@ app.put("/api/entries/:id", checkDatabase, async (req, res) => {
 
 
 // ==========================================
-// 11. DELETE A JOURNAL ENTRY
+// 14. DELETE A JOURNAL ENTRY
 // ==========================================
 
 app.delete("/api/entries/:id", checkDatabase, async (req, res) => {
@@ -525,7 +684,7 @@ app.delete("/api/entries/:id", checkDatabase, async (req, res) => {
 
 
 // ==========================================
-// 12. UNKNOWN ROUTES
+// 15. UNKNOWN ROUTES
 // ==========================================
 
 app.use((req, res) => {
@@ -538,7 +697,7 @@ app.use((req, res) => {
 
 
 // ==========================================
-// 13. GLOBAL ERROR HANDLING
+// 16. GLOBAL ERROR HANDLING
 // ==========================================
 
 app.use((error, req, res, next) => {
@@ -573,7 +732,7 @@ app.use((error, req, res, next) => {
 
 
 // ==========================================
-// 14. START SERVER
+// 17. START SERVER
 // ==========================================
 
 app.listen(PORT, HOST, () => {
@@ -587,8 +746,13 @@ app.listen(PORT, HOST, () => {
     `Database: ${supabase ? "Configured" : "Not configured"}`
   );
 
+  console.log(
+    `Authentication: ${authConfigured ? "Configured" : "Not configured"}`
+  );
+
   console.log("----------------------------------");
 
 });
+
 
 

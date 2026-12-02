@@ -1,7 +1,7 @@
 
 "use strict";
 
-const API_BASE = "http://localhost:3000/api";
+const API_BASE = AUTH_API_BASE;
 const ENTRIES_URL = `${API_BASE}/entries`;
 const NASA_URL = `${API_BASE}/apod`;
 
@@ -53,14 +53,18 @@ const today = new Date().toLocaleDateString("en-CA", {
 
 
 async function requestData(url, options = {}) {
+    const isJournalRequest =
+        url === ENTRIES_URL ||
+        url.startsWith(`${ENTRIES_URL}/`);
 
-    const response = await fetch(url, options);
+    const response = isJournalRequest
+        ? await authenticatedFetch(url, options)
+        : await fetch(url, options);
+
     const data = await response.json();
 
     if (!response.ok) {
-        throw new Error(
-            data.error || "Something went wrong."
-        );
+        throw new Error(data.error || "Something went wrong.");
     }
 
     return data;
@@ -498,7 +502,9 @@ async function initializePage() {
 }
 
 
-initializePage();
+if (requireLogin()) {
+    initializePage();
+}
 
 
 
