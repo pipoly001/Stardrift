@@ -20,7 +20,7 @@ function initializeExplore() {
 
     const saveButton = document.getElementById("save-journal-button");
 
-    const API_URL = "http://localhost:3000/api/apod";
+    const API_URL = "https://stardrift-krav.onrender.com/api/apod";
 
     let currentApod = null;
     let isLoading = false;
