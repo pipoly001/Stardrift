@@ -1,21 +1,60 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Space+Grotesk:wght@300..700&family=Space+Mono:wght@400;700&display=swap');
+
+
+/* ==========================================
+   1. GLOBAL PAGE STYLING
+========================================== */
+
 body.edit-page {
+    --main-bg: #010624;
+    --navbar-bg: #000411;
+
+    --gradient-light: #142452;
+    --gradient-dark: #081440;
+
+    --card-bg: #142452;
+    --input-bg: #081440;
+    --border-color: #344675;
+
+    --text-color: #ffffff;
+    --muted-text: #cbd5e1;
+
+    --nav-active: #a6e1fa;
+    --accent: #0a2472;
+    --highlight: #0e6ba8;
+
+    --purple-primary: #8b5cf6;
+    --purple-secondary: #6366f1;
+    --purple-light: #a78bfa;
+    --purple-muted: #c4b5fd;
+
+    --header-font: "Space Grotesk", sans-serif;
+    --body-font: "Lora", serif;
+    --button-font: "Space Mono", monospace;
+
     margin: 0;
     padding: 0;
     min-height: 100vh;
 
-    font-family: Arial, Helvetica, sans-serif;
+    display: flex;
+    flex-direction: column;
+
+    font-family: var(--body-font);
 
     background: radial-gradient(
         ellipse at top center,
-        #1b2440 0%,
-        #101522 50%,
-        #0b0e18 100%
+        var(--gradient-light) 0%,
+        var(--gradient-dark) 40%,
+        var(--main-bg) 80%
     );
 
-    color: #e2e8f0;
+    color: var(--text-color);
 }
 
-.edit-page * {
+.edit-page *,
+.edit-page *::before,
+.edit-page *::after {
     box-sizing: border-box;
 }
 
@@ -23,77 +62,144 @@ body.edit-page {
     display: none !important;
 }
 
-.edit-page button,
+.edit-page h1,
+.edit-page h2,
+.edit-page h3 {
+    font-family: var(--header-font);
+}
+
 .edit-page input,
 .edit-page textarea {
-    font-family: inherit;
+    font-family: var(--body-font);
+}
+
+.edit-page button {
+    font-family: var(--button-font);
 }
 
 
+/* ==========================================
+   2. HEADER AND NAVIGATION
+========================================== */
+
 .edit-page .edit-header {
-    background: #0b0e18;
-    border-bottom: 1px solid #2b3245;
+    width: 100%;
+    background: var(--navbar-bg);
+    border-bottom: 2px solid var(--accent);
+    padding: 0;
 }
 
 .edit-page .edit-navbar {
-    max-width: 1300px;
+    width: 100%;
+    max-width: 900px;
     margin: 0 auto;
-    padding: 1px 20px;
+    padding: 0 32px;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 20px;
 }
 
 .edit-page .logo-img {
     display: flex;
     align-items: center;
+    justify-content: center;
+    min-width: 0;
 }
 
 .edit-page .logo-img img {
     display: block;
-    width: 250px;
+    width: 300px;
     max-width: 100%;
-    height: auto;
+    height: 140px;
+    object-fit: contain;
     margin: 0;
 }
+
 .edit-page .edit-nav-links {
     display: flex;
     align-items: center;
-    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 32px;
 }
 
 .edit-page .edit-nav-links a {
-    color: #cbd5e1;
+    color: var(--muted-text);
     text-decoration: none;
-    font-size: 18px;
-    transition: color 0.2s ease;
+
+    font-family: var(--header-font);
+    text-transform: uppercase;
+    font-size: 1rem;
+    font-weight: 400;
+
+    padding: 5px 10px;
+    border-radius: 5px;
+    white-space: nowrap;
+
+    transition: color 0.3s ease,
+                background-color 0.3s ease,
+                font-weight 0.3s ease;
 }
 
-.edit-page .edit-nav-links a:hover {
-    color: #a5b4fc;
+.edit-page .edit-nav-links a:hover,
+.edit-page .edit-nav-links a:focus-visible,
+.edit-page .edit-nav-links a.active,
+.edit-page .edit-nav-links a[aria-current="page"],
+.edit-page .edit-nav-links a[href="journal.html"] {
+    color: var(--nav-active);
+    background-color: var(--accent);
+    font-weight: 700;
 }
+
+
+/* ==========================================
+   3. MAIN CONTAINER
+========================================== */
 
 .edit-page .edit-container {
     width: 90%;
     max-width: 1400px;
     margin: 0 auto;
     padding: 60px 0 80px;
+    flex: 1;
 }
 
 .edit-page .edit-back-link {
     display: inline-block;
     margin-bottom: 25px;
 
-    color: #a5b4fc;
+    color: var(--nav-active);
     text-decoration: none;
+    font-family: var(--header-font);
     font-size: 14px;
 
     transition: color 0.2s ease;
 }
 
 .edit-page .edit-back-link:hover {
-    color: #ffffff;
+    color: var(--purple-light);
+    text-decoration: underline;
 }
+
+.edit-page .edit-top-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.edit-page .edit-top-actions .edit-back-link {
+    margin-bottom: 0;
+}
+
+
+/* ==========================================
+   4. PAGE HEADING
+========================================== */
 
 .edit-page .edit-page-heading {
     margin-bottom: 35px;
@@ -102,17 +208,24 @@ body.edit-page {
 .edit-page .edit-page-heading h1 {
     margin: 0 0 12px;
 
-    color: #ffffff;
+    color: var(--text-color);
+    font-family: var(--header-font);
     font-size: clamp(32px, 4vw, 46px);
     font-weight: 700;
+    letter-spacing: -1px;
 }
 
 .edit-page .edit-page-heading p {
     margin: 0;
-    color: #94a3b8;
+    color: var(--muted-text);
     font-size: 16px;
-    line-height: 1.6;
+    line-height: 1.7;
 }
+
+
+/* ==========================================
+   5. EDIT PAGE LAYOUT
+========================================== */
 
 .edit-page .edit-layout {
     display: grid;
@@ -123,36 +236,44 @@ body.edit-page {
 
 .edit-page .edit-preview,
 .edit-page .edit-form {
-    background: #131827;
-    border: 1px solid #2b3245;
+    min-width: 0;
+
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
     border-radius: 18px;
 
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
 }
 
+
+/* ==========================================
+   6. NASA IMAGE SELECTOR
+========================================== */
+
 .edit-page .image-selector {
     padding: 30px;
-    border-bottom: 1px solid #2b3245;
+    border-bottom: 1px solid var(--border-color);
 }
 
 .edit-page .image-selector h2 {
     margin: 0 0 10px;
-    color: #ffffff;
+    color: var(--text-color);
     font-size: 22px;
 }
 
 .edit-page .image-selector p {
     margin: 0;
-    color: #94a3b8;
+    color: var(--muted-text);
     font-size: 14px;
-    line-height: 1.6;
+    line-height: 1.7;
 }
 
 .edit-page .image-selector label {
     display: block;
     margin: 20px 0 8px;
 
-    color: #a5b4fc;
+    color: var(--purple-muted);
+    font-family: var(--header-font);
     font-size: 14px;
     font-weight: 600;
 }
@@ -163,23 +284,30 @@ body.edit-page {
     min-width: 0;
     padding: 13px;
 
-    background: #0d1220;
-    color: #ffffff;
+    background: var(--input-bg);
+    color: var(--text-color);
 
-    border: 1px solid #2b3245;
+    border: 1px solid var(--border-color);
     border-radius: 8px;
 
-    font-size: 15px;
+    font-family: var(--button-font);
+    font-size: 14px;
     color-scheme: dark;
 
-    transition: border-color 0.2s ease;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
 }
 
 .edit-page #photo-date:focus {
     outline: none;
-    border-color: #818cf8;
-    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+    border-color: var(--purple-light);
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
 }
+
+
+/* ==========================================
+   7. PHOTO SEARCH BUTTONS
+========================================== */
 
 .edit-page #find-photo,
 .edit-page #random-photo {
@@ -190,40 +318,62 @@ body.edit-page {
 
     border-radius: 8px;
 
-    font-size: 14px;
-    font-weight: 600;
+    font-family: var(--button-font);
+    font-size: 13px;
+    font-weight: 700;
     cursor: pointer;
 
     transition: background 0.2s ease,
-                border-color 0.2s ease;
+                border-color 0.2s ease,
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
 }
 
 
+/* Find Photo Button */
+
 .edit-page #find-photo {
-    background: #6366f1;
-    color: #ffffff;
-    border: 1px solid #6366f1;
+    background: linear-gradient(
+        135deg,
+        var(--purple-primary),
+        var(--purple-secondary)
+    );
+
+    color: var(--text-color);
+    border: 1px solid transparent;
 }
 
 .edit-page #find-photo:hover:not(:disabled) {
-    background: #4f46e5;
-    border-color: #4f46e5;
+    background: linear-gradient(
+        135deg,
+        var(--purple-secondary),
+        var(--purple-primary)
+    );
+
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(139, 92, 246, 0.3);
 }
+
+
+/* Random Photo Button */
 
 .edit-page #random-photo {
     background: transparent;
-    color: #a5b4fc;
-    border: 1px solid #6366f1;
+    color: var(--purple-muted);
+    border: 1px solid var(--purple-light);
 }
 
 .edit-page #random-photo:hover:not(:disabled) {
-    background: rgba(99, 102, 241, 0.15);
+    background: rgba(139, 92, 246, 0.15);
+    transform: translateY(-2px);
 }
 
 
+/* Photo Loading Status */
+
 .edit-page #photo-status {
     margin-top: 12px;
-    color: #a5b4fc;
+    color: var(--nav-active);
     font-size: 13px;
     line-height: 1.5;
 }
@@ -233,21 +383,30 @@ body.edit-page {
 }
 
 
+/* Browse Explore Page */
+
 .edit-page .browse-gallery {
     display: block;
     margin-top: 18px;
 
     text-align: center;
-    color: #a5b4fc;
+    color: var(--nav-active);
     text-decoration: none;
+    font-family: var(--header-font);
     font-size: 14px;
 
     transition: color 0.2s ease;
 }
 
 .edit-page .browse-gallery:hover {
-    color: #ffffff;
+    color: var(--purple-light);
+    text-decoration: underline;
 }
+
+
+/* ==========================================
+   8. NASA PHOTO PREVIEW
+========================================== */
 
 .edit-page .edit-preview {
     overflow: hidden;
@@ -259,7 +418,7 @@ body.edit-page {
     height: auto;
     object-fit: contain;
 
-    background: #0d1220;
+    background: var(--main-bg);
 }
 
 .edit-page .edit-preview-info {
@@ -268,7 +427,7 @@ body.edit-page {
 
 .edit-page .edit-preview-info h2 {
     margin: 0 0 10px;
-    color: #ffffff;
+    color: var(--purple-light);
     font-size: 26px;
     overflow-wrap: anywhere;
 }
@@ -276,26 +435,33 @@ body.edit-page {
 .edit-page #preview-date {
     margin: 0 0 25px;
 
-    color: #a5b4fc;
+    color: var(--nav-active);
+    font-family: var(--header-font);
     font-size: 14px;
 }
 
 .edit-page .edit-preview-info h3 {
     margin: 0 0 12px;
 
-    color: #e2e8f0;
+    color: var(--nav-active);
     font-size: 17px;
 }
 
 .edit-page #preview-description {
     margin: 0;
 
-    color: #94a3b8;
+    color: var(--muted-text);
+    font-family: var(--body-font);
     font-size: 15px;
     line-height: 1.8;
 
     overflow-wrap: anywhere;
 }
+
+
+/* ==========================================
+   9. JOURNAL ENTRY FORM
+========================================== */
 
 .edit-page .edit-form {
     padding: 35px;
@@ -304,7 +470,8 @@ body.edit-page {
 .edit-page .edit-form h2 {
     margin: 0 0 30px;
 
-    color: #ffffff;
+    color: var(--text-color);
+    font-family: var(--header-font);
     font-size: 25px;
 }
 
@@ -316,10 +483,14 @@ body.edit-page {
     display: block;
     margin-bottom: 10px;
 
-    color: #a5b4fc;
+    color: var(--nav-active);
+    font-family: var(--header-font);
     font-size: 14px;
     font-weight: 600;
 }
+
+
+/* Text Inputs and Text Areas */
 
 .edit-page .edit-form input[type="text"],
 .edit-page .edit-form textarea {
@@ -327,12 +498,13 @@ body.edit-page {
     width: 100%;
     padding: 14px;
 
-    background: #0d1220;
-    color: #e2e8f0;
+    background: var(--input-bg);
+    color: var(--text-color);
 
-    border: 1px solid #2b3245;
+    border: 1px solid var(--border-color);
     border-radius: 8px;
 
+    font-family: var(--body-font);
     font-size: 15px;
     line-height: 1.6;
 
@@ -347,15 +519,20 @@ body.edit-page {
 
 .edit-page .edit-form input::placeholder,
 .edit-page .edit-form textarea::placeholder {
-    color: #64748b;
+    color: #94a3b8;
 }
 
 .edit-page .edit-form input[type="text"]:focus,
 .edit-page .edit-form textarea:focus {
     outline: none;
-    border-color: #818cf8;
-    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+    border-color: var(--purple-light);
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
 }
+
+
+/* ==========================================
+   10. INTERACTIVE STAR RATING
+========================================== */
 
 .edit-page .star-rating {
     display: flex;
@@ -366,14 +543,14 @@ body.edit-page {
     margin: 8px 0 12px;
 }
 
-
 .edit-page .rating-star {
     padding: 0;
 
     background: transparent;
     border: none;
 
-    color: #475569;
+    color: #64748b;
+    font-family: Arial, sans-serif;
     font-size: 36px;
     line-height: 1.2;
 
@@ -383,7 +560,6 @@ body.edit-page {
                 transform 0.15s ease,
                 text-shadow 0.15s ease;
 }
-
 
 .edit-page .rating-star.active {
     color: #fbbf24;
@@ -395,13 +571,13 @@ body.edit-page {
 }
 
 .edit-page .rating-star:focus-visible {
-    outline: 2px solid #a5b4fc;
+    outline: 2px solid var(--purple-light);
     outline-offset: 3px;
     border-radius: 4px;
 }
 
 .edit-page #rating-text {
-    color: #a5b4fc;
+    color: var(--purple-muted);
     font-size: 14px;
 }
 
@@ -412,15 +588,21 @@ body.edit-page {
     background: transparent;
     border: none;
 
-    color: #94a3b8;
+    color: var(--muted-text);
+    font-family: var(--button-font);
     font-size: 12px;
 
     cursor: pointer;
 }
 
 .edit-page #clear-rating:hover {
-    color: #ffffff;
+    color: var(--text-color);
 }
+
+
+/* ==========================================
+   11. FAVORITE CHECKBOX
+========================================== */
 
 .edit-page .edit-favorite-group {
     display: flex;
@@ -430,8 +612,8 @@ body.edit-page {
     padding: 15px;
     margin-bottom: 30px;
 
-    background: #0d1220;
-    border: 1px solid #2b3245;
+    background: var(--input-bg);
+    border: 1px solid var(--border-color);
     border-radius: 8px;
 }
 
@@ -446,10 +628,16 @@ body.edit-page {
 
 .edit-page .edit-favorite-group label {
     color: #f9a8d4;
+    font-family: var(--header-font);
     font-size: 14px;
     font-weight: 500;
     cursor: pointer;
 }
+
+
+/* ==========================================
+   12. FORM ACTION BUTTONS
+========================================== */
 
 .edit-page .edit-form-actions {
     display: flex;
@@ -457,69 +645,139 @@ body.edit-page {
     gap: 15px;
 }
 
+
+/* Save Journal Entry */
+
 .edit-page .edit-save-button {
     flex: 1;
     padding: 14px 25px;
 
-    background: #6366f1;
-    color: #ffffff;
+    background: linear-gradient(
+        135deg,
+        var(--purple-primary),
+        var(--purple-secondary)
+    );
 
-    border: 1px solid #6366f1;
+    color: var(--text-color);
+
+    border: 1px solid transparent;
     border-radius: 8px;
 
-    font-size: 15px;
-    font-weight: 600;
+    font-family: var(--button-font);
+    font-size: 13px;
+    font-weight: 700;
 
     cursor: pointer;
 
     transition: background 0.2s ease,
-                transform 0.2s ease;
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
 }
 
 .edit-page .edit-save-button:hover:not(:disabled) {
-    background: #4f46e5;
+    background: linear-gradient(
+        135deg,
+        var(--purple-secondary),
+        var(--purple-primary)
+    );
+
     transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(139, 92, 246, 0.3);
 }
+
+
+/* Cancel Button */
 
 .edit-page .edit-cancel-button {
     padding: 14px 25px;
 
     background: transparent;
-    color: #cbd5e1;
+    color: var(--purple-muted);
 
-    border: 1px solid #475569;
+    border: 1px solid var(--purple-light);
     border-radius: 8px;
 
     text-align: center;
     text-decoration: none;
-    font-size: 15px;
+    font-family: var(--button-font);
+    font-size: 13px;
 
     transition: background 0.2s ease,
-                border-color 0.2s ease;
+                border-color 0.2s ease,
+                color 0.2s ease;
 }
 
 .edit-page .edit-cancel-button:hover {
-    background: #1e293b;
-    border-color: #818cf8;
-    color: #ffffff;
+    background: rgba(139, 92, 246, 0.12);
+    border-color: var(--purple-light);
+    color: var(--text-color);
 }
+
+
+/* New Entry Button */
+
+.edit-page .new-entry-button {
+    display: inline-block;
+    padding: 12px 20px;
+
+    background: linear-gradient(
+        135deg,
+        var(--purple-primary),
+        var(--purple-secondary)
+    );
+
+    color: var(--text-color);
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    text-decoration: none;
+    text-align: center;
+    font-family: var(--button-font);
+    font-size: 13px;
+    font-weight: 700;
+
+    transition: background 0.2s ease,
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.edit-page .new-entry-button:hover {
+    background: linear-gradient(
+        135deg,
+        var(--purple-secondary),
+        var(--purple-primary)
+    );
+
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(139, 92, 246, 0.3);
+}
+
+
+/* Disabled and Focused Buttons */
 
 .edit-page button:disabled {
     opacity: 0.5;
     cursor: not-allowed;
     transform: none;
+    box-shadow: none;
 }
 
 .edit-page button:focus-visible,
 .edit-page a:focus-visible {
-    outline: 2px solid #a5b4fc;
+    outline: 2px solid var(--nav-active);
     outline-offset: 4px;
 }
+
+
+/* ==========================================
+   13. LOADING, ERROR AND SUCCESS MESSAGES
+========================================== */
 
 .edit-page #loading-message {
     padding: 20px;
 
-    color: #a5b4fc;
+    color: var(--nav-active);
     text-align: center;
     font-size: 16px;
 }
@@ -550,546 +808,43 @@ body.edit-page {
     line-height: 1.6;
 }
 
-.edit-page .edit-footer {
-    padding: 40px 20px;
 
-    background: #0b0e18;
-    border-top: 1px solid #2b3245;
+/* ==========================================
+   14. FOOTER
+========================================== */
+
+.edit-page .edit-footer {
+    padding: 1rem;
+
+    background: var(--navbar-bg);
+    border-top: 2px solid var(--accent);
 
     text-align: center;
+    margin-top: auto;
+    flex-shrink: 0;
 }
 
 .edit-page .edit-footer h3 {
-    margin: 0 0 12px;
+    margin: 5px 0 12px;
 
-    color: #ffffff;
-    font-size: 20px;
+    color: var(--text-color);
+    font-family: var(--header-font);
+    font-size: 18px;
     letter-spacing: 4px;
 }
 
 .edit-page .edit-footer p {
-    margin: 0;
+    margin: 5px 0;
 
-    color: #94a3b8;
-    font-size: 14px;
-}
-.edit-page .edit-top-actions {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin-bottom: 25px;
-}
-
-.edit-page .edit-top-actions .edit-back-link {
-    margin-bottom: 0;
-}
-
-.edit-page .new-entry-button,
-.details-page .new-entry-button {
-    display: inline-block;
-    padding: 12px 25px;
-    background: #6366f1;
-    color: #ffffff;
-    border: 1px solid #6366f1;
-    border-radius: 8px;
-    text-decoration: none;
-    text-align: center;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.edit-page .new-entry-button:hover,
-.details-page .new-entry-button:hover {
-    background: #4f46e5;
-    border-color: #4f46e5;
-    transform: translateY(-2px);
-}
-.details-page #deleted-message {
-    background: var(--space-card);
-    border: 1px solid var(--space-border);
-    border-radius: 16px;
-    padding: 60px 30px;
-    text-align: center;
-}
-
-.details-page #deleted-message h2 {
-    color: #86efac;
-    font-size: 28px;
-    margin: 0 0 15px;
-}
-
-.details-page #deleted-message p {
-    color: var(--space-muted);
-    margin-bottom: 30px;
-}
-
-.details-page .deleted-actions {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 25px;
-}
-
-/* ==========================================
-   JOURNAL DETAILS SIDEBAR
-========================================== */
-
-.details-page .journal-details {
-    max-width: 1500px;
-}
-
-.details-page .details-layout {
-    display: grid;
-    grid-template-columns: 300px minmax(0, 1fr);
-    gap: 25px;
-    align-items: start;
-}
-
-.details-page .details-content {
-    min-width: 0;
-}
-
-.details-page .journal-sidebar {
-    background: var(--space-card);
-    border: 1px solid var(--space-border);
-    border-radius: 16px;
-    padding: 22px;
-    position: sticky;
-    top: 25px;
-}
-
-.details-page .sidebar-heading {
-    margin-bottom: 20px;
-}
-
-.details-page .sidebar-heading h2 {
-    margin: 0 0 5px;
-    font-size: 20px;
-    color: var(--space-text);
-}
-
-.details-page #entry-count {
-    margin: 0;
-    color: var(--space-muted);
-    font-size: 13px;
+    color: var(--muted-text);
+    font-family: var(--body-font);
+    font-size: clamp(.75rem, 2.5vw, 1rem);
 }
 
 
 /* ==========================================
-   NEW ENTRY BUTTON
+   15. RESPONSIVE DESIGN
 ========================================== */
-
-.details-page .new-entry-button {
-    display: inline-block;
-    padding: 12px 20px;
-
-    background: #6366f1;
-    color: #ffffff;
-
-    border: 1px solid #6366f1;
-    border-radius: 8px;
-
-    text-decoration: none;
-    text-align: center;
-    font-size: 14px;
-    font-weight: 600;
-
-    transition: all 0.2s ease;
-}
-
-.details-page .new-entry-button:hover {
-    background: #4f46e5;
-    border-color: #4f46e5;
-    transform: translateY(-2px);
-}
-
-.details-page .journal-sidebar .new-entry-button {
-    display: block;
-    width: 100%;
-    margin-bottom: 20px;
-}
-
-
-/* ==========================================
-   SAVED JOURNAL ENTRIES
-========================================== */
-
-.details-page #entry-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-
-    max-height: 650px;
-    overflow-y: auto;
-
-    scrollbar-width: thin;
-    scrollbar-color: #475569 transparent;
-}
-
-.details-page .sidebar-entry {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-
-    width: 100%;
-    padding: 12px;
-
-    background: var(--space-light);
-    border: 1px solid var(--space-border);
-    border-radius: 10px;
-
-    color: var(--space-text);
-    text-align: left;
-    font-family: inherit;
-
-    cursor: pointer;
-
-    transition: background 0.2s ease,
-                border-color 0.2s ease;
-}
-
-.details-page .sidebar-entry:hover {
-    background: #26334c;
-    border-color: var(--space-accent);
-}
-
-.details-page .sidebar-entry.active {
-    background: rgba(99, 102, 241, 0.15);
-    border-color: var(--space-purple);
-}
-
-.details-page .sidebar-entry img {
-    width: 65px;
-    height: 65px;
-    flex-shrink: 0;
-
-    object-fit: cover;
-    border-radius: 8px;
-    background: var(--space-dark);
-}
-
-.details-page .sidebar-entry-info {
-    flex: 1;
-    min-width: 0;
-}
-
-.details-page .sidebar-entry-info h3 {
-    margin: 0 0 5px;
-
-    color: var(--space-text);
-    font-size: 14px;
-    line-height: 1.4;
-
-    overflow-wrap: anywhere;
-}
-
-.details-page .sidebar-entry-info p {
-    margin: 0 0 5px;
-    color: var(--space-muted);
-    font-size: 12px;
-}
-
-.details-page .sidebar-rating {
-    color: #fcd34d;
-    font-size: 12px;
-}
-
-.details-page .sidebar-favorite {
-    display: inline-block;
-    margin-left: 8px;
-
-    color: #f9a8d4;
-    font-size: 13px;
-}
-
-
-/* ==========================================
-   SELECTED RECORD
-========================================== */
-
-.details-page #journal-entry {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-}
-
-.details-page #entry-title,
-.details-page #nasa-title,
-.details-page #nasa-description {
-    overflow-wrap: anywhere;
-}
-
-.details-page .entry-actions {
-    flex-wrap: wrap;
-}
-
-.details-page button:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-    transform: none;
-}
-
-
-/* ==========================================
-   EMPTY JOURNAL
-========================================== */
-
-.details-page #empty-journal {
-    background: var(--space-card);
-    border: 1px solid var(--space-border);
-    border-radius: 16px;
-
-    padding: 70px 30px;
-    text-align: center;
-}
-
-.details-page .empty-journal-icon {
-    color: var(--space-accent);
-    font-size: 55px;
-    margin-bottom: 15px;
-}
-
-.details-page #empty-journal h2 {
-    margin: 0 0 15px;
-    font-size: 28px;
-    color: var(--space-text);
-}
-
-.details-page #empty-journal p {
-    color: var(--space-muted);
-    margin-bottom: 30px;
-}
-
-
-/* ==========================================
-   SUCCESS MESSAGE
-========================================== */
-
-.details-page #success-message {
-    padding: 15px 20px;
-    margin-bottom: 25px;
-
-    background: rgba(34, 197, 94, 0.1);
-    border: 1px solid #22c55e;
-    border-radius: 8px;
-
-    color: #86efac;
-    font-size: 14px;
-}
-
-
-/* ==========================================
-   RESPONSIVE SIDEBAR
-========================================== */
-
-@media (max-width: 1100px) {
-
-    .details-page .details-layout {
-        grid-template-columns: 260px minmax(0, 1fr);
-    }
-
-    .details-page #journal-entry {
-        grid-template-columns: 1fr;
-    }
-
-}
-
-@media (max-width: 800px) {
-
-    .details-page .details-layout {
-        grid-template-columns: 1fr;
-    }
-
-    .details-page .journal-sidebar {
-        position: static;
-    }
-
-    .details-page #entry-list {
-        max-height: 350px;
-    }
-
-}
-
-@media (max-width: 600px) {
-
-    .details-page .journal-sidebar {
-        padding: 18px;
-    }
-
-    .details-page .entry-actions {
-        flex-direction: column;
-    }
-
-    .details-page .entry-actions button,
-    .details-page .entry-actions .new-entry-button {
-        width: 100%;
-    }
-
-    .details-page #empty-journal {
-        padding: 40px 20px;
-    }
-
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-    .details-page *,
-    .details-page *::before,
-    .details-page *::after {
-        transition: none !important;
-        animation: none !important;
-    }
-
-}
-/* ==========================================
-   DELETE CONFIRMATION MODAL
-========================================== */
-
-.details-page .delete-modal {
-    width: 90%;
-    max-width: 460px;
-    padding: 32px;
-
-    background: #111827;
-    color: #f1f5f9;
-
-    border: 1px solid #29344b;
-    border-radius: 18px;
-
-    box-shadow: 0 20px 80px rgba(0, 0, 0, 0.5);
-
-    font-family: inherit;
-}
-
-.details-page .delete-modal::backdrop {
-    background: rgba(8, 12, 23, 0.8);
-    backdrop-filter: blur(5px);
-}
-
-.details-page .delete-modal-icon {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    width: 55px;
-    height: 55px;
-    margin-bottom: 20px;
-
-    background: rgba(248, 113, 113, 0.12);
-    color: #f87171;
-
-    border: 1px solid rgba(248, 113, 113, 0.25);
-    border-radius: 14px;
-
-    font-size: 26px;
-}
-
-.details-page .delete-modal h2 {
-    margin: 0 0 15px;
-    font-size: 24px;
-    color: #ffffff;
-}
-
-.details-page .delete-modal p {
-    margin: 0 0 20px;
-
-    color: #94a3b8;
-    font-size: 15px;
-    line-height: 1.7;
-
-    overflow-wrap: anywhere;
-}
-
-.details-page .delete-warning {
-    padding: 12px 15px;
-    margin-bottom: 25px;
-
-    background: rgba(248, 113, 113, 0.08);
-    border: 1px solid rgba(248, 113, 113, 0.2);
-    border-radius: 8px;
-
-    color: #fca5a5;
-    font-size: 13px;
-}
-
-.details-page .delete-modal-actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 12px;
-}
-
-.details-page .delete-modal-actions button {
-    padding: 12px 20px;
-
-    border-radius: 8px;
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 600;
-
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.details-page #cancel-delete {
-    background: transparent;
-    color: #cbd5e1;
-    border: 1px solid #475569;
-}
-
-.details-page #cancel-delete:hover {
-    background: #1e293b;
-    color: #ffffff;
-}
-
-.details-page #confirm-delete {
-    background: #dc2626;
-    color: #ffffff;
-    border: 1px solid #dc2626;
-}
-
-.details-page #confirm-delete:hover {
-    background: #b91c1c;
-    border-color: #b91c1c;
-}
-
-.details-page .delete-modal[open] {
-    animation: modal-appear 0.2s ease;
-}
-
-@keyframes modal-appear {
-    from {
-        opacity: 0;
-        transform: translateY(10px) scale(0.97);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
-
-@media (max-width: 480px) {
-    .details-page .delete-modal {
-        padding: 24px;
-    }
-
-    .details-page .delete-modal-actions {
-        flex-direction: column;
-    }
-
-    .details-page .delete-modal-actions button {
-        width: 100%;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .details-page .delete-modal[open] {
-        animation: none;
-    }
-}
 
 @media (max-width: 900px) {
 
@@ -1108,26 +863,43 @@ body.edit-page {
 
 }
 
-@media (max-width: 600px) {
+
+@media (max-width: 768px) {
 
     .edit-page .edit-navbar {
         flex-direction: column;
-        gap: 20px;
-        padding: 22px 15px;
-    }
-
-    .edit-page .edit-logo {
-        font-size: 24px;
+        gap: 15px;
+        padding: 10px 20px 20px;
     }
 
     .edit-page .edit-nav-links {
+        gap: 18px;
         justify-content: center;
         flex-wrap: wrap;
-        gap: 20px;
     }
 
-    .edit-page .edit-nav-links a {
-        font-size: 14px;
+    .edit-page .logo-img img {
+        width: 300px;
+        height: 140px;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .edit-page .edit-navbar {
+        padding: 10px 16px;
+        gap: 8px;
+    }
+
+    .edit-page .logo-img img {
+        width: 200px;
+        height: 80px;
+    }
+
+    .edit-page .edit-nav-links {
+        gap: 16px;
     }
 
     .edit-page .edit-container {
@@ -1173,6 +945,28 @@ body.edit-page {
 
 }
 
+
+@media (max-width: 480px) {
+
+    .edit-page .edit-nav-links a {
+        font-size: 0.9rem;
+    }
+
+    .edit-page .edit-top-actions {
+        gap: 12px;
+    }
+
+    .edit-page .new-entry-button {
+        font-size: 12px;
+    }
+
+}
+
+
+/* ==========================================
+   16. ACCESSIBILITY
+========================================== */
+
 @media (prefers-reduced-motion: reduce) {
 
     .edit-page *,
@@ -1180,6 +974,42 @@ body.edit-page {
     .edit-page *::after {
         transition: none !important;
         animation: none !important;
+        scroll-behavior: auto !important;
     }
 
+}
+/* ==========================================
+   MATCHING STARDRIFT FOOTER
+========================================== */
+
+footer.footer-section {
+    width: 100%;
+    text-align: center;
+    padding: 1rem;
+
+    background-color: #000411;
+    color: #ffffff;
+
+    font-family: "Lora", serif;
+    font-size: clamp(.75rem, 2.5vw, 1rem);
+    font-weight: 400;
+    line-height: normal;
+
+    border-top: 2px solid #0a2472;
+
+    margin-top: auto;
+    flex-shrink: 0;
+}
+
+footer.footer-section p,
+footer.footer-section p:first-child,
+footer.footer-section .copyright {
+    color: #ffffff;
+    font-family: "Lora", serif;
+    font-size: inherit;
+    font-weight: 400;
+    letter-spacing: normal;
+    text-transform: none;
+    margin: 1em 0;
+    line-height: normal;
 }

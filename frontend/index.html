@@ -1,18 +1,130 @@
 
+<!--index.html-->
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!--Space Grotesk Font-->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+
+  <!--Lora Font-->
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+
+  <!--Space Mono Font-->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Space+Grotesk:wght@300..700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/index.css">
+  <script src="js/index.js" defer></script>
+
   <title>Stardrift | Space Photo Journal</title>
 </head>
-<body>
-  <h1>🌌 Welcome to Stardrift!</h1>
-  <p>Your personal space photography journal.</p>
-  <p>Our website is currently under development!</p>
 
-  <a href="index.html">Home</a>
-  <a href="explore.html">Explore</a>
-  <a href="journal.html">Journal</a>
+<body>
+  <main class="main-section">
+    <header>
+      <nav class="navbar">
+        <a href="index.html" class="logo">
+          <img src="css/StardriftLogo.png" alt="Stardrift Logo">
+        </a>
+
+      <!-- The aria-current attribute indicates the current page. Place this on the
+       active nav link for each page on their respective HTML files.-->
+
+        <div class="nav-links">
+          <a href="index.html" aria-current="page" class="nav-link">
+            Home
+          </a>
+
+          <a href="explore.html" class="nav-link">
+            Explore
+          </a>
+
+          <a href="journal.html" class="nav-link">
+            My Journal
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <section class="hero-section">
+      <div class="hero-content">
+        <h1>Make your <span>Astronomical</span> journal.</h1>
+
+        <p>Keep a journal of your favorite space photos and
+          explore the universe through the eyes of
+          <a class="nasa-api" href="https://apod.nasa.gov/apod/astropix.html" target="_blank" rel="noopener noreferrer">
+            NASA's APOD API</a>.
+          Save and document your favorite images, and build a personal
+          collection of the cosmos.
+        </p>
+
+        <a href="explore.html" class="cta-button">Start Exploring</a>
+      </div>
+    </section>
+
+  <!-- Needs to sync to API to show the photo of the day.
+   Blank as of now.-->
+
+  <!-- UPDATE: Connected to the Stardrift backend through index.js. -->
+
+    <div class="photo-of-the-day">
+
+      <!--Placeholder for the photo of the day.
+      REMEMBER TO REPLACE THIS WITH THE ACTUAL PHOTO FROM THE API.-->
+
+      <!-- UPDATE: Original placeholders replaced with dynamic API content. -->
+
+      <h2>PHOTO OF THE DAY</h2>
+
+      <p id="photo-status" role="status">
+        Loading today's cosmic discovery...
+      </p>
+
+      <div id="daily-photo-content" hidden>
+
+        <h3 id="photo-title"></h3>
+
+        <time id="photo-date"></time>
+
+        <img id="daily-photo"
+             alt="Photo of the Day"
+             hidden>
+
+        <div id="daily-video" hidden>
+          <a id="daily-video-link"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="more-photos-link">
+            Watch Today's Astronomy Video
+          </a>
+        </div>
+
+        <p id="photo-description" class="photo-description"></p>
+
+      </div>
+
+      <a href="explore.html" class="more-photos-link">
+        More Photos
+      </a>
+
+    </div>
+  </main>
+
+  <footer class="footer-section">
+    <p>✦ Stardrift — Explore Beyond the Stars</p>
+    <p>Discover. Learn. Remember.</p>
+    <p class="copyright">&copy; 2026 Stardrift. All rights reserved.</p>
+  </footer>
+
 </body>
 </html>
+
+
+
+

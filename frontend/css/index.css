@@ -1,0 +1,534 @@
+/* style.css */
+
+/* Making Page Responsive */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+/* ############ VARIABLES ############ */
+
+:root {
+    /* Main color variables */
+    --main-bg: #010624;
+    --body-color: #FFF;
+
+    --header-font: 'Space Grotesk', sans-serif;
+    --body-font: 'Lora', serif;
+    --button-font:'Space Mono', monospace;
+    /* Navbar colors */
+    --navbar-bg: #000411;
+    --nav-text : #cbd5e1;
+    --nav-active: #a6e1fa;
+    --nav-hover: #72aad0;
+
+    /* Highlight and accent colors */
+    --highlight: #0e6ba8;
+    --accent: #0a2472;
+    --btn-bg: #0d0630;
+   
+
+    /* gradient colors for body background */
+    --gradient-light: #142452;
+    --gradient-dark: #081440;
+
+    /* gradient colors for hero section background */
+    --hero-bg: #02122e;
+    --hero-gradient-dark: #010e23;
+    --hero-gradient-light: #071530;
+
+}
+
+
+/* ############ BASE STYLES ############ */
+
+body {
+    background-color: var(--main-bg);
+    background-image: radial-gradient(
+        ellipse at top center,
+        var(--gradient-light) 0%,
+        var(--gradient-dark) 40%,
+        var(--main-bg) 80%
+    );
+    font-family: var(--body-font);
+    margin: 0;
+    padding: 0;
+
+    /* sticky footer layout */
+    min-height: 100vh; /*default viewport height*/
+    min-height: 100dvh; /* dynamic viewport height*/
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    position: relative;
+    top: 0;
+    z-index: 100;
+}
+
+.main-section {
+    flex: 1;
+}
+/* ############ NAVBAR STYLES ############ */
+
+.navbar {
+    display:flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    padding: clamp(1.5rem, 5vw, 3rem) clamp(1rem, 2vw, 2rem);
+    background-color: var(--navbar-bg);
+}
+
+.navbar a {
+    color: var(--nav-text);
+    text-decoration: none;
+    font-family: var(--header-font);
+    text-transform: uppercase;
+}
+
+/* ############ NAV-LINK STYLES ############ */
+
+/* nav-links container */
+.nav-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: clamp(1rem, 2.5vw, 3rem);
+}
+
+/* Individual nav-link styles */
+
+.nav-link {
+    font-family: var(--header-font);
+    font-size: clamp(1rem, 1.5vw, 1.5rem);
+    font-weight: 400;
+    color: var(--nav-text);
+    padding: 5px 10px;
+    border-radius: 5px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: font-weight 0.3s ease,
+     color 0.3s ease, background-color 0.3s ease;
+}
+
+.nav-link::after {
+    content:attr(data-text);
+    font-weight: 700;
+    height: 0;
+    visibility: hidden;
+    overflow: hidden;
+    user-select: none;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+    font-weight: 900;
+    background-color: var(--accent);
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+/* active nav-link style */
+.nav-link[aria-current="page"] {
+    font-weight: 900;
+    color: var(--nav-active);
+    background-color: var(--accent);
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+/* ############ LOGO STYLES ############ */
+
+.logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 0;
+}
+
+.logo img {
+    width: clamp(200px, 25vw, 350px);
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ############ HERO SECTION STYLES ############ */
+
+.hero-section {
+    text-align: center;
+    padding: clamp(2rem, 8vw, 4rem) 1rem;
+    color: var(--body-color);
+    background-color: var(--hero-bg);
+
+    background: linear-gradient(to bottom,
+    var(--hero-gradient-dark),
+    var(--hero-gradient-light));
+
+    border-top: 2px solid var(--accent);
+    border-bottom: 2px solid var(--accent);
+}
+
+.hero-content h1 {
+    font-family: var(--header-font);
+    font-size: clamp(1.75rem, 6vw, 2.5rem);
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+}
+.hero-content h1 span {
+    color: var(--highlight);
+    text-shadow: 0 0 10px var(--highlight);
+}
+
+.hero-content p {
+    font-family: var(--body-font);
+    font-size: clamp(1rem, 3.5vw, 1.25rem);
+    max-width: 600px;
+    margin: 0 auto 2rem;
+}
+
+.hero-content a.nasa-api {
+    text-decoration: none;
+    font-weight: 700;
+    color: var(--highlight);
+    text-shadow: 0 0 10px var(--highlight);
+}
+
+/* ############ PHOTO OF THE DAY STYLES ############ */
+
+.photo-of-the-day {
+    font-family: var(--header-font);
+    text-align: center;
+    color: var(--body-color);
+    margin: 2rem auto;
+    padding: 0 1rem;
+    max-width: 1000px;
+}
+
+time {
+    display: block;
+    font-family: var(--body-font);
+    font-size: clamp(.75rem, 2.5vw, 1rem);
+    margin-bottom: 1rem;
+    color: var(--body-color);
+}
+
+.photo-of-the-day img {
+    border: 2px solid var(--accent);
+    border-radius: 5px;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+.photo-description {
+    font-family: var(--body-font);
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    margin-top: 1rem;
+    color: var(--body-color);
+}
+
+/* ############ MORE PHOTOS BUTTON STYLES ############ */
+
+.more-photos-link {
+    display: inline;
+    font-family: var(--button-font);
+    margin-top: 1rem;
+    background-color: var(--btn-bg);
+    border: .5px solid var(--accent);
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-weight: 700;
+    color: var(--nav-text);
+    text-decoration: none;
+    transition: font-weight 0.3s ease,
+    color 0.3s ease, background-color 0.3s ease;
+}
+
+.more-photos-link:hover{
+    background-color: var(--accent);
+    font-weight: 900;
+    color: var(--nav-text);
+}
+
+
+
+/* ############ CTA BUTTON STYLES ############ */
+
+.cta-button {
+    font-family: var(--button-font);
+    font-weight: 500;
+    text-transform: uppercase;
+    position: relative;
+    display: inline-block;
+    padding: 10px 20px;
+    margin-top: 10px;
+    background-color: var(--btn-bg);
+    border: .5px solid var(--accent);
+    border-radius: 5px;
+    color: var(--nav-text);
+    text-decoration: none;
+    transition: font-weight 0.3s ease,
+    color 0.3s ease, background-color 0.3s ease;
+}
+
+.cta-button:hover{
+    background-color: var(--accent);
+    font-weight: 900;
+}
+
+/* ############ FOOTER STYLE ############ */
+
+.footer-section {
+    text-align: center;
+    padding: 1rem;
+    background-color: var(--navbar-bg);
+    color: var(--body-color);
+    font-family: var(--body-font);
+    font-size: clamp(.75rem, 2.5vw, 1rem);
+    border-top: 2px solid var(--accent);
+}
+
+footer {
+    margin-top: auto;
+    flex-shrink: 0;
+}
+
+
+/* ############ MEDIA QUERIES ############ */
+
+
+/* Tablets and Smaller Screens */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        justify-content: center;
+        gap: 2.5rem;
+        padding: 2rem 1rem 1.5rem;
+    }
+
+    .logo img {
+        width: clamp(200px, 55vw, 350px);
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        gap: 1.5rem;
+    }
+
+    .nav-link {
+        font-size: 1.1rem;
+    }
+}
+
+/* Mobile Devices */
+@media (max-width: 480px) {
+    .navbar {
+        gap: 1.5rem;
+        padding: 1.5rem 1rem;
+    }
+
+    .logo img {
+        width: 220px;
+    }
+
+    .nav-links {
+        gap: 1rem;
+    }
+
+    .nav-link {
+        font-size: 0.9rem;
+    }
+}
+
+
+/* ############ DAILY API CONTENT STYLES ############ */
+
+/* Ensures hidden API elements remain hidden until loaded */
+
+[hidden] {
+    display: none !important;
+}
+
+/* Astronomy photograph title */
+
+#photo-title {
+    font-family: var(--header-font);
+    font-size: clamp(1.25rem, 4vw, 2rem);
+    color: var(--nav-active);
+    margin-bottom: 0.75rem;
+}
+
+/* API loading and error messages */
+
+#photo-status {
+    font-family: var(--body-font);
+    color: var(--nav-text);
+    line-height: 1.6;
+    padding: 1rem;
+}
+
+/* Responsive astronomy photograph */
+
+#daily-photo {
+    width: auto;
+    max-width: 100%;
+    max-height: 650px;
+    object-fit: contain;
+}
+
+/* NASA video entries */
+
+#daily-video {
+    margin: 2rem 0;
+}
+
+/* Additional spacing for the API description */
+
+.photo-description {
+    line-height: 1.8;
+}
+
+/* More Photos button spacing */
+
+.more-photos-link {
+    display: inline-block;
+}
+/* ############ NAVIGATION SIZE ADJUSTMENTS ############ */
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px 32px;
+    min-height: 0;
+    height: auto;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    width: 250px;
+    height: auto;
+    display: block;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.nav-link {
+    font-size: 1rem;
+}
+/* ############ HEADER REFINEMENTS ############ */
+
+header {
+    width: 100%;
+    background-color: #000411;
+    padding: 0;
+}
+
+.navbar {
+    width: 100%;
+    max-width: 900px;
+    box-sizing: border-box;
+    margin: 0 auto;
+    padding: 0 32px;
+    min-height: 0;
+}
+
+.logo img {
+    width: 300px;
+    height: 140px;
+    object-fit: contain;
+}
+
+.nav-links {
+    gap: 32px;
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        padding: 10px 16px;
+        gap: 8px;
+    }
+
+    .logo img {
+        width: 200px;
+        height: 80px;
+    }
+
+    .nav-links {
+        gap: 16px;
+    }
+}
+
+
+
+/* ==========================================
+   MATCHING PURPLE ACCENTS FROM EXPLORE
+========================================== */
+
+/* Hero heading highlight */
+
+.hero-content h1 span {
+    color: #a78bfa;
+    text-shadow: 0 0 18px rgba(167, 139, 250, 0.25);
+}
+
+/* NASA API link */
+
+.nasa-api {
+    color: #a6e1fa;
+}
+
+.nasa-api:hover {
+    color: #a78bfa;
+}
+
+/* Matching primary buttons */
+
+.cta-button,
+.more-photos-link {
+    background: linear-gradient(
+        135deg,
+        #8b5cf6,
+        #6366f1
+    );
+
+    color: #ffffff;
+    border: 1px solid transparent;
+    border-radius: 9px;
+
+    font-family: "Space Mono", monospace;
+    font-weight: 700;
+
+    transition: 0.3s ease;
+}
+
+/* Button hover effects */
+
+.cta-button:hover,
+.more-photos-link:hover {
+    background: linear-gradient(
+        135deg,
+        #6366f1,
+        #8b5cf6
+    );
+
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(139, 92, 246, 0.3);
+}
+

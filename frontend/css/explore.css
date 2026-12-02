@@ -1,23 +1,91 @@
 
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Space+Grotesk:wght@300..700&family=Space+Mono:wght@400;700&display=swap');
+
 /* ==========================================
    STARDRIFT - EXPLORE PAGE
    ========================================== */
 
 
 /* ==========================================
+   SHARED COLORS AND FONTS FROM INDEX
+   ========================================== */
+
+:root {
+    --main-bg: #010624;
+    --body-color: #ffffff;
+
+    --header-font: 'Space Grotesk', sans-serif;
+    --body-font: 'Lora', serif;
+    --button-font: 'Space Mono', monospace;
+
+    --navbar-bg: #000411;
+    --nav-text: #cbd5e1;
+    --nav-active: #a6e1fa;
+    --nav-hover: #72aad0;
+
+    --highlight: #0e6ba8;
+    --accent: #0a2472;
+    --btn-bg: #0d0630;
+
+    --gradient-light: #142452;
+    --gradient-dark: #081440;
+
+    --hero-bg: #02122e;
+    --hero-gradient-dark: #010e23;
+    --hero-gradient-light: #071530;
+
+    /* Original Explore purple accents */
+
+    --purple-primary: #8b5cf6;
+    --purple-secondary: #6366f1;
+    --purple-light: #a78bfa;
+    --purple-muted: #c4b5fd;
+
+    --card-bg: #142452;
+    --border-color: #344675;
+}
+
+
+/* ==========================================
    1. BASE STYLES
    ========================================== */
+
+#explore-page,
+#explore-page *,
+#explore-page *::before,
+#explore-page *::after {
+    box-sizing: border-box;
+}
 
 #explore-page {
     margin: 0;
     min-height: 100vh;
-    background: #080d1a;
-    color: #f5f3ff;
-    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100dvh;
+
+    background-color: var(--main-bg);
+
+    background-image: radial-gradient(
+        ellipse at top center,
+        var(--gradient-light) 0%,
+        var(--gradient-dark) 40%,
+        var(--main-bg) 80%
+    );
+
+    color: var(--body-color);
+    font-family: var(--body-font);
+
+    display: flex;
+    flex-direction: column;
 }
 
 #explore-page [hidden] {
     display: none !important;
+}
+
+#explore-page h1,
+#explore-page h2,
+#explore-page h3 {
+    font-family: var(--header-font);
 }
 
 
@@ -26,50 +94,80 @@
    ========================================== */
 
 #explore-page .site-header {
-    background: #0c1425;
-    border-bottom: 1px solid rgba(167, 139, 250, 0.15);
+    width: 100%;
+    background: var(--navbar-bg);
+    border-bottom: 2px solid var(--accent);
     padding: 0;
 }
 
 #explore-page .navbar {
-    max-width: 1300px;
+    width: 100%;
+    max-width: 900px;
     margin: 0 auto;
-    padding: 1px 20px;
+    padding: 0 32px;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 20px;
 }
 
-#explore-page .logo-img {
+#explore-page .logo-img,
+#explore-page .logo {
     display: flex;
     align-items: center;
+    justify-content: center;
     min-width: 0;
 }
 
-#explore-page .logo-img img {
+#explore-page .logo-img img,
+#explore-page .logo img {
     display: block;
-    width: 250px;
+    width: 300px;
     max-width: 100%;
-    height: auto;
+    height: 140px;
+    object-fit: contain;
     margin: 0;
 }
 
 #explore-page .nav-links {
     display: flex;
-    gap: 30px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 32px;
 }
 
 #explore-page .nav-links a {
-    color: #b9c1d3;
+    color: var(--nav-text);
     text-decoration: none;
-    font-size: 18px;
-    transition: 0.3s;
+    font-family: var(--header-font);
+    text-transform: uppercase;
+    font-size: 1rem;
+    font-weight: 400;
+
+    padding: 5px 10px;
+    border-radius: 5px;
+    white-space: nowrap;
+
+    transition:
+        font-weight 0.3s ease,
+        color 0.3s ease,
+        background-color 0.3s ease;
 }
 
 #explore-page .nav-links a:hover,
-#explore-page .nav-links a.active {
-    color: #a78bfa;
+#explore-page .nav-links a:focus-visible {
+    color: var(--nav-active);
+    background-color: var(--accent);
+    font-weight: 700;
+}
+
+#explore-page .nav-links a.active,
+#explore-page .nav-links a[aria-current="page"] {
+    color: var(--nav-active);
+    background-color: var(--accent);
+    font-weight: 700;
 }
 
 
@@ -80,8 +178,9 @@
 #explore-page .explore-container {
     width: 86%;
     max-width: 1150px;
-    margin: auto;
+    margin: 0 auto;
     padding: 65px 0;
+    flex: 1;
 }
 
 
@@ -95,26 +194,30 @@
 }
 
 #explore-page .eyebrow {
-    color: #67d5e8;
+    color: var(--nav-active);
+    font-family: var(--header-font);
     letter-spacing: 4px;
     font-size: 12px;
     font-weight: bold;
 }
 
 #explore-page .explore-hero h1 {
+    font-family: var(--header-font);
     font-size: clamp(36px, 6vw, 58px);
     margin: 20px 0;
     letter-spacing: -2px;
 }
 
 #explore-page .explore-hero h1 span {
-    color: #a78bfa;
+    color: var(--purple-light);
+    text-shadow: 0 0 18px rgba(167, 139, 250, 0.25);
 }
 
 #explore-page .hero-description {
-    max-width: 600px;
+    max-width: 650px;
     margin: auto;
-    color: #aab5c9;
+    color: var(--nav-text);
+    font-family: var(--body-font);
     line-height: 1.8;
     font-size: 16px;
 }
@@ -125,8 +228,8 @@
    ========================================== */
 
 #explore-page .explore-search {
-    background: #111b30;
-    border: 1px solid rgba(167, 139, 250, 0.2);
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
     border-radius: 18px;
     padding: 30px;
     margin-bottom: 30px;
@@ -134,12 +237,15 @@
 
 #explore-page .search-heading h2 {
     margin-top: 0;
-    font-size: 22px;
+    font-family: var(--header-font);
+    font-size: 24px;
 }
 
 #explore-page .search-heading p {
-    color: #9ca9c0;
-    font-size: 14px;
+    color: var(--nav-text);
+    font-family: var(--body-font);
+    font-size: 15px;
+    line-height: 1.6;
 }
 
 #explore-page #date-search-form {
@@ -157,8 +263,9 @@
 #explore-page .date-input-group label {
     display: block;
     margin-bottom: 10px;
-    font-size: 13px;
-    color: #c4b5fd;
+    font-family: var(--header-font);
+    font-size: 14px;
+    color: var(--purple-muted);
 }
 
 #explore-page #apod-date {
@@ -166,16 +273,18 @@
     box-sizing: border-box;
     padding: 14px;
     border-radius: 9px;
-    border: 1px solid #34415c;
-    background: #080d1a;
+    border: 1px solid var(--border-color);
+    background: var(--main-bg);
     color: white;
+    font-family: var(--button-font);
     font-size: 14px;
     color-scheme: dark;
 }
 
 #explore-page #apod-date:focus {
-    outline: none;
-    border-color: #a78bfa;
+    outline: 2px solid var(--purple-light);
+    outline-offset: 2px;
+    border-color: var(--purple-light);
 }
 
 
@@ -187,8 +296,16 @@
     border: none;
     border-radius: 9px;
     padding: 14px 23px;
-    background: linear-gradient(135deg, #8b5cf6, #6366f1);
+
+    background: linear-gradient(
+        135deg,
+        var(--purple-primary),
+        var(--purple-secondary)
+    );
+
     color: white;
+    font-family: var(--button-font);
+    font-size: 13px;
     font-weight: bold;
     cursor: pointer;
     transition: 0.3s;
@@ -207,7 +324,7 @@
 }
 
 #explore-page button:focus-visible {
-    outline: 2px solid #c4b5fd;
+    outline: 2px solid var(--purple-muted);
     outline-offset: 4px;
 }
 
@@ -216,8 +333,8 @@
 
 #explore-page #random-button {
     background: transparent;
-    border: 1px solid #a78bfa;
-    color: #c4b5fd;
+    border: 1px solid var(--purple-light);
+    color: var(--purple-muted);
 }
 
 #explore-page #random-button:hover:not(:disabled) {
@@ -241,7 +358,8 @@
 
 #explore-page .explore-status {
     text-align: center;
-    color: #67d5e8;
+    color: var(--nav-active);
+    font-family: var(--body-font);
     padding: 15px;
     line-height: 1.6;
 }
@@ -257,8 +375,8 @@
 
 #explore-page .apod-result {
     overflow: hidden;
-    background: #111b30;
-    border: 1px solid rgba(167, 139, 250, 0.2);
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
     border-radius: 18px;
 }
 
@@ -266,7 +384,7 @@
 /* Astronomy Photograph */
 
 #explore-page .apod-image-wrapper {
-    background: #080d1a;
+    background: var(--main-bg);
     text-align: center;
 }
 
@@ -288,20 +406,24 @@
     display: flex;
     justify-content: space-between;
     gap: 15px;
-    color: #67d5e8;
-    font-size: 11px;
+    color: var(--nav-active);
+    font-family: var(--header-font);
+    font-size: 12px;
     letter-spacing: 1.5px;
     flex-wrap: wrap;
 }
 
 #explore-page #apod-title {
+    font-family: var(--header-font);
+    color: var(--nav-active);
     font-size: 28px;
     margin: 20px 0;
 }
 
 #explore-page #apod-explanation {
-    color: #b9c1d3;
-    font-size: 15px;
+    color: var(--nav-text);
+    font-family: var(--body-font);
+    font-size: 16px;
     line-height: 1.9;
     overflow-wrap: anywhere;
 }
@@ -314,11 +436,11 @@
 }
 
 #explore-page #apod-video a {
-    color: #67d5e8;
+    color: var(--nav-active);
 }
 
 #explore-page #apod-video a:hover {
-    color: #a78bfa;
+    color: var(--purple-light);
 }
 
 
@@ -328,11 +450,14 @@
 
 #explore-page .site-footer {
     text-align: center;
-    padding: 25px;
-    background: #0c1425;
-    border-top: 1px solid rgba(167, 139, 250, 0.15);
-    color: #8793aa;
-    font-size: 13px;
+    padding: 1rem;
+    background: var(--navbar-bg);
+    border-top: 2px solid var(--accent);
+    color: var(--body-color);
+    font-family: var(--body-font);
+    font-size: clamp(.75rem, 2.5vw, 1rem);
+    margin-top: auto;
+    flex-shrink: 0;
 }
 
 
@@ -355,7 +480,7 @@
     }
 
     #explore-page .nav-links a {
-        font-size: 16px;
+        font-size: 1rem;
     }
 
     #explore-page #date-search-form {
@@ -388,10 +513,30 @@
 }
 
 
+@media (max-width: 600px) {
+
+    #explore-page .navbar {
+        padding: 10px 16px;
+        gap: 8px;
+    }
+
+    #explore-page .logo-img img,
+    #explore-page .logo img {
+        width: 200px;
+        height: 80px;
+    }
+
+    #explore-page .nav-links {
+        gap: 16px;
+    }
+
+}
+
+
 @media (max-width: 480px) {
 
-    #explore-page .logo-img img {
-        width: 220px;
+    #explore-page .nav-links a {
+        font-size: 0.9rem;
     }
 
     #explore-page .explore-search {
@@ -425,4 +570,38 @@
     }
 
 }
+/* ==========================================
+   MATCHING STARDRIFT FOOTER
+========================================== */
 
+footer.footer-section {
+    width: 100%;
+    text-align: center;
+    padding: 1rem;
+
+    background-color: #000411;
+    color: #ffffff;
+
+    font-family: "Lora", serif;
+    font-size: clamp(.75rem, 2.5vw, 1rem);
+    font-weight: 400;
+    line-height: normal;
+
+    border-top: 2px solid #0a2472;
+
+    margin-top: auto;
+    flex-shrink: 0;
+}
+
+footer.footer-section p,
+footer.footer-section p:first-child,
+footer.footer-section .copyright {
+    color: #ffffff;
+    font-family: "Lora", serif;
+    font-size: inherit;
+    font-weight: 400;
+    letter-spacing: normal;
+    text-transform: none;
+    margin: 1em 0;
+    line-height: normal;
+}

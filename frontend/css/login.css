@@ -1,4 +1,41 @@
 
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Space+Grotesk:wght@300..700&family=Space+Mono:wght@400;700&display=swap');
+
+
+/* ==========================================
+   1. COLORS AND FONTS
+========================================== */
+
+:root {
+    --main-bg: #010624;
+    --navbar-bg: #000411;
+
+    --gradient-light: #142452;
+    --gradient-dark: #081440;
+
+    --card-bg: #142452;
+    --input-bg: #081440;
+    --border-color: #344675;
+
+    --text-color: #ffffff;
+    --muted-text: #cbd5e1;
+    --nav-active: #a6e1fa;
+
+    --purple-primary: #8b5cf6;
+    --purple-secondary: #6366f1;
+    --purple-light: #a78bfa;
+    --purple-muted: #c4b5fd;
+
+    --header-font: "Space Grotesk", sans-serif;
+    --body-font: "Lora", serif;
+    --button-font: "Space Mono", monospace;
+}
+
+
+/* ==========================================
+   2. GLOBAL PAGE STYLING
+========================================== */
+
 * {
     box-sizing: border-box;
 }
@@ -10,62 +47,103 @@
 body {
     margin: 0;
     min-height: 100vh;
-    font-family: Arial, sans-serif;
-    color: #f1f5f9;
+
+    font-family: var(--body-font);
+    color: var(--text-color);
+
     background: radial-gradient(
-        ellipse at top,
-        #25234d 0%,
-        #101426 45%,
-        #080b14 100%
+        ellipse at top center,
+        var(--gradient-light) 0%,
+        var(--gradient-dark) 40%,
+        var(--main-bg) 80%
     );
 }
 
+
+/* ==========================================
+   3. LOGIN CONTAINER
+========================================== */
+
 .login-container {
     min-height: 100vh;
+    min-height: 100dvh;
+
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+
     padding: 24px;
     gap: 30px;
 }
+
+
+/* ==========================================
+   4. LOGIN CARD
+========================================== */
 
 .login-card {
     width: 100%;
     max-width: 460px;
     padding: 40px;
-    background: rgba(20, 25, 45, 0.95);
-    border: 1px solid #343956;
+
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
     border-radius: 20px;
+
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+
     text-align: center;
 }
 
+
+/* Stardrift Logo */
+
 .logo {
-    width: 250px;
+    width: 300px;
     max-width: 100%;
+    height: auto;
+    object-fit: contain;
     margin-bottom: 25px;
 }
 
+
+/* ==========================================
+   5. HEADINGS AND DESCRIPTION
+========================================== */
+
 .eyebrow {
     display: block;
-    color: #a5b4fc;
+
+    color: var(--nav-active);
+    font-family: var(--header-font);
     font-size: 11px;
-    font-weight: bold;
-    letter-spacing: 2px;
+    font-weight: 700;
+    letter-spacing: 3px;
 }
 
 h1 {
-    font-size: 28px;
     margin: 16px 0;
+
+    color: var(--text-color);
+    font-family: var(--header-font);
+    font-size: 28px;
+    font-weight: 700;
 }
 
 .description {
-    color: #aab3c9;
+    color: var(--muted-text);
+    font-family: var(--body-font);
     font-size: 15px;
     line-height: 1.7;
+
     margin-bottom: 30px;
 }
+
+
+/* ==========================================
+   6. LOGIN FORM
+========================================== */
 
 form {
     text-align: left;
@@ -74,82 +152,191 @@ form {
 label {
     display: block;
     margin-bottom: 10px;
+
+    color: var(--nav-active);
+    font-family: var(--header-font);
     font-size: 14px;
-    font-weight: bold;
+    font-weight: 600;
 }
 
 input {
     width: 100%;
     padding: 14px;
-    border: 1px solid #414967;
+
+    background: var(--input-bg);
+    color: var(--text-color);
+
+    border: 1px solid var(--border-color);
     border-radius: 8px;
-    background: #0e1324;
-    color: white;
+
+    font-family: var(--body-font);
     font-size: 15px;
+
     outline: none;
+
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+input::placeholder {
+    color: #94a3b8;
 }
 
 input:focus {
-    border-color: #818cf8;
-    box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.15);
+    border-color: var(--purple-light);
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
 }
+
+
+/* ==========================================
+   7. LOGIN BUTTON
+========================================== */
 
 button {
     width: 100%;
     padding: 14px;
     margin-top: 20px;
+
     border: none;
     border-radius: 8px;
-    background: #6366f1;
-    color: white;
-    font-size: 15px;
-    font-weight: bold;
+
+    background: linear-gradient(
+        135deg,
+        var(--purple-primary),
+        var(--purple-secondary)
+    );
+
+    color: var(--text-color);
+    font-family: var(--button-font);
+    font-size: 13px;
+    font-weight: 700;
+
     cursor: pointer;
-    transition: background 0.2s;
+
+    transition: background 0.2s ease,
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
 }
 
-button:hover {
-    background: #4f46e5;
+button:hover:not(:disabled) {
+    background: linear-gradient(
+        135deg,
+        var(--purple-secondary),
+        var(--purple-primary)
+    );
+
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(139, 92, 246, 0.3);
 }
 
 button:disabled {
     opacity: 0.6;
     cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
 }
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--nav-active);
+    outline-offset: 4px;
+}
+
+
+/* ==========================================
+   8. BACK TO HOME LINK
+========================================== */
 
 .back-link {
     display: inline-block;
     margin-top: 25px;
-    color: #a5b4fc;
+
+    color: var(--purple-muted);
     text-decoration: none;
+    font-family: var(--header-font);
     font-size: 14px;
+
+    transition: color 0.2s ease;
 }
 
 .back-link:hover {
+    color: var(--nav-active);
     text-decoration: underline;
 }
 
+
+/* ==========================================
+   9. ERROR MESSAGE
+========================================== */
+
 #error-message {
     padding: 12px;
-    border-radius: 8px;
+
     background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    border-radius: 8px;
+
     color: #fca5a5;
+    font-family: var(--body-font);
     font-size: 13px;
     line-height: 1.5;
 }
 
+
+/* ==========================================
+   10. FOOTER
+========================================== */
+
 footer {
-    color: #77819b;
+    color: var(--muted-text);
+    font-family: var(--body-font);
     font-size: 12px;
     text-align: center;
 }
 
+
+/* ==========================================
+   11. RESPONSIVE DESIGN
+========================================== */
+
 @media (max-width: 480px) {
+
+    .login-container {
+        padding: 18px;
+        gap: 20px;
+    }
+
     .login-card {
         padding: 25px;
+    }
+
+    .logo {
+        width: 240px;
+        margin-bottom: 20px;
     }
 
     h1 {
         font-size: 24px;
     }
+
+    .description {
+        font-size: 14px;
+    }
+
+}
+
+
+/* ==========================================
+   12. ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+
 }
