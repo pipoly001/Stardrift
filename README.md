@@ -6,4 +6,4 @@ A space photography journal that allows users to explore NASA astronomy images, 
 - HTML, CSS, JavaScript
 - NASA APOD API
 - Node.js and Express
-- Supabase
+- Supabase and Render
