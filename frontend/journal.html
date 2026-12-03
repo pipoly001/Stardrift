@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Your personal space photography journal with NASA's astronomy pictures.">
+
+    <title>My Journal | Stardrift</title>
+
+    <!-- Space Grotesk, Lora, and Space Mono Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Space+Grotesk:wght@300..700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/journal.css">
+
+    <!-- Authentication and Journal JavaScript -->
+    <script src="js/auth.js" defer></script>
+    <script src="js/journal.js" defer></script>
+</head>
+
+<body id="journal-page">
+
+    <!-- Navigation -->
+    <header class="site-header">
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">
+                <img src="css/StardriftLogo.png" alt="Stardrift Logo">
+            </a>
+
+            <!-- The aria-current attribute indicates the current page. -->
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="explore.html">Explore</a>
+                <a href="journal.html" class="active" aria-current="page">My Journal</a>
+            </div>
+
+        </nav>
+    </header>
+
+
+    <main class="journal-container">
+
+        <!-- Page Introduction -->
+        <section class="journal-hero">
+
+            <p class="eyebrow">YOUR PERSONAL COSMIC COLLECTION</p>
+
+            <h1>My <span>Journal.</span></h1>
+
+            <p class="hero-description">
+                A place to keep your favorite discoveries, capture your thoughts,
+                and remember the wonders of the universe.
+            </p>
+
+        </section>
+
+
+        <!-- SECTION 1: MY SAVED JOURNAL -->
+        <section class="saved-journal-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">YOUR PERSONAL COLLECTION</p>
+
+                    <h2>My Saved Journal</h2>
+
+                    <p>
+                        Revisit the astronomy pictures you've saved from Explore.
+                        Add your own notes and ratings to each discovery.
+                    </p>
+                </div>
+
+                <!-- Journal Action Buttons -->
+                <div class="journal-actions">
+
+                    <a href="edit.html" class="primary-link">
+                        + New Entry
+                    </a>
+
+                    <a href="explore.html" class="explore-link">
+                        Explore More ✦
+                    </a>
+
+                    <button type="button" id="logout-button" class="logout-button">
+                        Log Out
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- Saved Journal Status -->
+            <div
+                id="journal-status"
+                class="journal-status"
+                role="status"
+                aria-live="polite">
+                Loading your saved discoveries...
+            </div>
+
+
+            <!-- Saved Journal Empty Message -->
+            <div id="journal-empty" class="empty-state" hidden>
+
+                <div class="empty-icon">✧</div>
+
+                <h3>Your journal is waiting for its first discovery.</h3>
+
+                <p>
+                    Visit the Explore page and save an astronomy picture
+                    to start building your collection.
+                </p>
+
+                <a href="explore.html" class="primary-link">
+                    Explore NASA Pictures
+                </a>
+
+            </div>
+
+
+            <!-- Saved Journal Cards Will Appear Here -->
+            <div id="saved-journal-grid" class="journal-grid">
+
+                <!-- Journal entries will be added here using JavaScript -->
+
+            </div>
+
+        </section>
+
+
+        <!-- SECTION 2: NASA APOD GALLERY -->
+        <section class="apod-gallery-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">A WINDOW TO THE UNIVERSE</p>
+
+                    <h2>APOD Gallery</h2>
+
+                    <p>
+                        Discover breathtaking astronomy pictures from NASA.
+                        Find a photograph you love and add it to your collection.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- Gallery Status -->
+            <div
+                id="gallery-status"
+                class="gallery-status"
+                role="status"
+                aria-live="polite">
+                Loading cosmic discoveries...
+            </div>
+
+
+            <!-- Gallery Empty Message -->
+            <div id="gallery-empty" class="empty-state" hidden>
+
+                <div class="empty-icon">✦</div>
+
+                <h3>No discoveries available right now.</h3>
+
+                <p>
+                    We couldn't load the NASA gallery.
+                    Please try again in a little while.
+                </p>
+
+            </div>
+
+
+            <!-- NASA APOD Gallery Cards Will Appear Here -->
+            <div id="apod-gallery" class="gallery-grid">
+
+                <!-- NASA photographs will be added here using JavaScript -->
+
+            </div>
+
+
+            <!-- Image Lightbox -->
+            <div id="image-lightbox"
+                class="image-lightbox"
+                role="dialog"
+                aria-modal="true"
+                aria-label="Astronomy image preview"
+                aria-hidden="true">
+
+                <button
+                    type="button"
+                    id="close-lightbox"
+                    class="close-lightbox"
+                    aria-label="Close image preview">
+                    &times;
+                </button>
+
+                <img id="lightbox-image" alt="">
+
+                <p id="lightbox-caption"></p>
+
+            </div>
+
+
+            <!-- Load More Button -->
+            <div class="load-more-container">
+
+                <button
+                    type="button"
+                    id="load-more-button">
+                    Load More Discoveries ✦
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer-section">
+
+        <p>✦ Stardrift — Explore Beyond the Stars</p>
+
+        <p>Discover. Learn. Remember.</p>
+
+        <p class="copyright">&copy; 2026 Stardrift. All rights reserved.</p>
+
+    </footer>
+
+</body>
+</html>
+

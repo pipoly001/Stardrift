@@ -1,0 +1,756 @@
+
+/* STARDRIFT - JOURNAL PAGE */
+
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Space+Grotesk:wght@300..700&family=Space+Mono:wght@400;700&display=swap');
+
+
+/* General Page Styling */
+
+* {
+    box-sizing: border-box;
+}
+
+#journal-page {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: radial-gradient(
+        ellipse at top center,
+        #142452 0%,
+        #081440 40%,
+        #010624 80%
+    );
+    color: #f5f3ff;
+    font-family: "Lora", serif;
+}
+
+#journal-page [hidden] {
+    display: none !important;
+}
+
+#journal-page h1,
+#journal-page h2,
+#journal-page h3 {
+    font-family: "Space Grotesk", sans-serif;
+}
+
+#journal-page a:focus-visible,
+#journal-page button:focus-visible {
+    outline: 2px solid #a6e1fa;
+    outline-offset: 4px;
+}
+
+
+/* Navigation */
+
+#journal-page .site-header {
+    background: #000411;
+    border-bottom: 2px solid #0a2472;
+    width: 100%;
+}
+
+#journal-page .navbar {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+}
+
+#journal-page .logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+#journal-page .logo img {
+    display: block;
+    width: 300px;
+    height: 140px;
+    object-fit: contain;
+}
+
+#journal-page .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+#journal-page .nav-links a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    white-space: nowrap;
+    padding: 10px 14px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+#journal-page .nav-links a:hover,
+#journal-page .nav-links a.active,
+#journal-page .nav-links a[aria-current="page"] {
+    color: #a6e1fa;
+    background: #0a2472;
+}
+
+
+/* Main Container */
+
+#journal-page .journal-container {
+    width: 86%;
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 65px 0;
+    flex: 1;
+}
+
+
+/* Hero Section */
+
+#journal-page .journal-hero {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+#journal-page .eyebrow {
+    color: #a6e1fa;
+    letter-spacing: 4px;
+    font-family: "Space Mono", monospace;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+#journal-page .journal-hero h1 {
+    font-size: clamp(36px, 6vw, 58px);
+    margin: 20px 0;
+    letter-spacing: -2px;
+    font-weight: 700;
+}
+
+#journal-page .journal-hero h1 span {
+    color: #a78bfa;
+    text-shadow: 0 0 18px rgba(167, 139, 250, 0.25);
+}
+
+#journal-page .hero-description {
+    max-width: 600px;
+    margin: auto;
+    color: #cbd5e1;
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+
+/* Section Spacing */
+
+#journal-page .saved-journal-section,
+#journal-page .apod-gallery-section {
+    margin-bottom: 65px;
+}
+
+
+/* Saved Journal Panel */
+
+#journal-page .saved-journal-section {
+    background: #142452;
+    border: 1px solid #344675;
+    border-radius: 18px;
+    padding: 32px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+}
+
+
+/* Section Headings */
+
+#journal-page .section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+#journal-page .section-heading h2 {
+    font-size: 28px;
+    margin: 12px 0;
+    color: #f5f3ff;
+}
+
+#journal-page .section-heading p:not(.eyebrow) {
+    color: #cbd5e1;
+    line-height: 1.8;
+    font-size: 14px;
+    max-width: 700px;
+}
+
+
+/* Journal Action Buttons */
+
+#journal-page .journal-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+
+/* Explore More and Primary Links */
+
+#journal-page .explore-link,
+#journal-page .primary-link,
+#journal-page .view-entry-button,
+#journal-page .save-entry-button {
+    display: inline-block;
+    padding: 14px 23px;
+    border-radius: 9px;
+    border: 1px solid transparent;
+    background: linear-gradient(135deg, #8b5cf6, #6366f1);
+    color: #ffffff;
+    text-decoration: none;
+    font-family: "Space Mono", monospace;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    transition: 0.3s;
+}
+
+#journal-page .explore-link {
+    background: transparent;
+    border-color: #a78bfa;
+    color: #c4b5fd;
+}
+
+#journal-page .explore-link:hover,
+#journal-page .primary-link:hover,
+#journal-page .view-entry-button:hover,
+#journal-page .save-entry-button:hover {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(139, 92, 246, 0.3);
+}
+
+
+/* Status Messages */
+
+#journal-page .journal-status,
+#journal-page .gallery-status {
+    text-align: center;
+    color: #a6e1fa;
+    padding: 15px;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+#journal-page .journal-status.error,
+#journal-page .gallery-status.error {
+    color: #fca5a5;
+}
+
+
+/* Empty States */
+
+#journal-page .empty-state {
+    text-align: center;
+    background: #081440;
+    border: 1px dashed #344675;
+    border-radius: 16px;
+    padding: 40px 25px;
+    margin: 20px 0;
+}
+
+#journal-page .empty-state[hidden] {
+    display: none;
+}
+
+#journal-page .empty-icon {
+    font-size: 38px;
+    color: #a78bfa;
+    margin-bottom: 15px;
+}
+
+#journal-page .empty-state h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+#journal-page .empty-state p {
+    color: #cbd5e1;
+    line-height: 1.8;
+    max-width: 550px;
+    margin: 0 auto 22px;
+}
+
+
+/* Journal and Gallery Grids */
+
+#journal-page .journal-grid,
+#journal-page .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+
+/* Photo Cards */
+
+#journal-page .journal-card,
+#journal-page .gallery-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #142452;
+    border: 1px solid #344675;
+    border-radius: 16px;
+    transition: transform 0.3s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+#journal-page .journal-card {
+    background: #081440;
+}
+
+#journal-page .journal-card:hover,
+#journal-page .gallery-card:hover {
+    transform: translateY(-5px);
+    border-color: #a78bfa;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+
+/* Card Images */
+
+#journal-page .journal-card img,
+#journal-page .gallery-card img {
+    display: block;
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    background: #010624;
+}
+
+#journal-page .gallery-card img {
+    cursor: pointer;
+    transition: transform 0.4s ease;
+}
+
+#journal-page .gallery-card:hover img {
+    transform: scale(1.03);
+}
+
+
+/* Card Information */
+
+#journal-page .card-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 22px;
+    overflow-wrap: anywhere;
+}
+
+#journal-page .card-content h3 {
+    color: #f5f3ff;
+    font-size: 18px;
+    margin: 10px 0;
+    line-height: 1.5;
+}
+
+#journal-page .card-content p {
+    color: #cbd5e1;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+#journal-page .card-date {
+    color: #a6e1fa;
+    font-family: "Space Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+#journal-page .card-content a:not(.primary-link):not(.view-entry-button):not(.save-entry-button) {
+    color: #a6e1fa;
+}
+
+#journal-page .gallery-card > a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 150px;
+    padding: 20px;
+    background: #081440;
+    color: #a6e1fa;
+    text-align: center;
+}
+
+
+/* Card Buttons */
+
+#journal-page .card-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: auto;
+    padding-top: 18px;
+}
+
+#journal-page button {
+    border: 1px solid transparent;
+    border-radius: 9px;
+    padding: 12px 18px;
+    background: linear-gradient(135deg, #8b5cf6, #6366f1);
+    color: #ffffff;
+    font-family: "Space Mono", monospace;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#journal-page button:hover {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(139, 92, 246, 0.3);
+}
+
+#journal-page button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+
+/* Logout Button */
+
+#journal-page .logout-button {
+    background: transparent;
+    border: 1px solid #344675;
+    color: #cbd5e1;
+}
+
+#journal-page .logout-button:hover {
+    background: #081440;
+    border-color: #a78bfa;
+    color: #ffffff;
+}
+
+
+/* Favorite Button */
+
+#journal-page .favorite-button {
+    background: #142452;
+    border: 1px solid #344675;
+    color: #c4b5fd;
+}
+
+#journal-page .favorite-button.active {
+    color: #f9a8d4;
+    border-color: #f9a8d4;
+}
+
+#journal-page .favorite-label {
+    color: #f9a8d4;
+    font-family: "Space Mono", monospace;
+    font-size: 12px;
+}
+
+
+/* Rating */
+
+#journal-page .card-rating {
+    color: #facc15;
+    font-size: 18px;
+    letter-spacing: 3px;
+    margin: 12px 0;
+}
+
+#journal-page .card-content .card-rating {
+    color: #facc15;
+}
+
+
+/* Notes */
+
+#journal-page .card-notes {
+    background: #010624;
+    border: 1px solid #344675;
+    border-radius: 9px;
+    padding: 12px;
+    color: #cbd5e1;
+    width: 100%;
+    box-sizing: border-box;
+    resize: vertical;
+    font-family: inherit;
+    margin-top: 10px;
+}
+
+
+/* APOD Gallery Section */
+
+#journal-page .apod-gallery-section {
+    padding-top: 10px;
+}
+
+#journal-page .apod-gallery-section .section-heading {
+    border-bottom: 1px solid #344675;
+    padding-bottom: 18px;
+}
+
+
+/* Load More Button */
+
+#journal-page .load-more-container {
+    text-align: center;
+    margin-top: 40px;
+}
+
+#journal-page #load-more-button {
+    padding: 15px 30px;
+    font-size: 14px;
+}
+
+
+/* Footer */
+
+footer.footer-section {
+    width: 100%;
+    text-align: center;
+    padding: 1rem;
+    background-color: #000411;
+    color: #ffffff;
+    font-family: "Lora", serif;
+    font-size: clamp(.75rem, 2.5vw, 1rem);
+    font-weight: 400;
+    line-height: normal;
+    border-top: 2px solid #0a2472;
+    margin-top: auto;
+    flex-shrink: 0;
+}
+
+footer.footer-section p,
+footer.footer-section p:first-child,
+footer.footer-section .copyright {
+    color: #ffffff;
+    font-family: "Lora", serif;
+    font-size: inherit;
+    font-weight: 400;
+    letter-spacing: normal;
+    text-transform: none;
+    margin: 1em 0;
+    line-height: normal;
+}
+
+
+/* ==========================================
+   IMAGE LIGHTBOX
+========================================== */
+
+#journal-page .image-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(3, 7, 18, 0.95);
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 30px;
+}
+
+#journal-page .image-lightbox.active {
+    display: flex;
+}
+
+#journal-page .image-lightbox img {
+    width: auto;
+    max-width: 90%;
+    max-height: 80vh;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 0 35px rgba(167, 139, 250, 0.25);
+}
+
+#journal-page .image-lightbox p {
+    color: #f5f3ff;
+    margin-top: 18px;
+    text-align: center;
+    font-family: "Space Grotesk", sans-serif;
+}
+
+#journal-page .close-lightbox {
+    position: absolute;
+    z-index: 1001;
+    top: 20px;
+    right: 30px;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+    padding: 5px 12px;
+}
+
+#journal-page .close-lightbox:hover {
+    color: #a78bfa;
+    background: transparent;
+    box-shadow: none;
+    transform: none;
+}
+
+
+/* Hide empty containers when they have no content */
+
+#journal-page .journal-status:empty,
+#journal-page .gallery-status:empty,
+#journal-page .journal-grid:empty {
+    display: none;
+}
+
+
+/* Reduce unnecessary vertical spacing */
+
+#journal-page .journal-hero {
+    margin-bottom: 35px;
+}
+
+#journal-page .saved-journal-section {
+    padding: 28px;
+    margin-bottom: 55px;
+}
+
+#journal-page .saved-journal-section .section-heading {
+    margin-bottom: 12px;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+
+    #journal-page .journal-grid,
+    #journal-page .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    #journal-page .navbar {
+        flex-direction: column;
+        gap: 12px;
+        padding-bottom: 20px;
+    }
+
+    #journal-page .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    #journal-page .journal-container {
+        width: 90%;
+        padding: 40px 0;
+    }
+
+    #journal-page .journal-hero {
+        margin-bottom: 45px;
+    }
+
+    #journal-page .saved-journal-section {
+        padding: 22px 16px;
+    }
+
+    #journal-page .section-heading {
+        align-items: flex-start;
+    }
+
+    #journal-page .section-heading h2 {
+        font-size: 25px;
+    }
+
+    #journal-page .journal-grid,
+    #journal-page .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #journal-page .journal-card img,
+    #journal-page .gallery-card img {
+        height: 220px;
+    }
+
+    #journal-page .saved-journal-section,
+    #journal-page .apod-gallery-section {
+        margin-bottom: 50px;
+    }
+
+    #journal-page .image-lightbox {
+        padding: 15px;
+    }
+
+    #journal-page .image-lightbox img {
+        max-width: 100%;
+        max-height: 70vh;
+    }
+
+    #journal-page .close-lightbox {
+        top: 10px;
+        right: 18px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    #journal-page .logo img {
+        width: 200px;
+        height: 80px;
+    }
+
+    #journal-page .nav-links {
+        gap: 16px;
+    }
+
+    #journal-page .nav-links a {
+        font-size: 0.85rem;
+        padding: 8px 10px;
+    }
+
+    #journal-page .journal-actions {
+        width: 100%;
+    }
+
+    #journal-page .journal-actions a,
+    #journal-page .journal-actions button {
+        flex: 1;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #journal-page *,
+    #journal-page *::before,
+    #journal-page *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+
+}
+
